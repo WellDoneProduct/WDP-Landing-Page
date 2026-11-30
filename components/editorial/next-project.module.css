@@ -1,0 +1,98 @@
+.next {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 320px;
+  padding: 32px 20px;
+  place-items: center;
+  overflow: hidden;
+  background: #002065;
+  color: white;
+  text-align: center;
+}
+
+.nextImage,
+.nextTint,
+.nextHover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.nextImage {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 300ms ease;
+}
+
+.nextHover {
+  background: rgba(0, 0, 0, .3);
+  opacity: 0;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: opacity 300ms ease;
+}
+
+.nextCopy {
+  position: relative;
+  display: grid;
+  gap: 12px;
+}
+
+.nextCopy p {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -.2px;
+}
+
+.nextCopy h2 {
+  font-size: 36px;
+  line-height: 45px;
+  font-weight: 700;
+}
+
+.next:focus-visible {
+  outline: 3px solid #82abff;
+  outline-offset: -3px;
+}
+
+.next:focus-visible .nextHover {
+  opacity: 1;
+}
+
+.next:focus-visible .nextImage {
+  transform: scale(1.0567);
+}
+
+@media (hover: hover) {
+  .next:hover .nextHover {
+    opacity: 1;
+  }
+
+  .next:hover .nextImage {
+    transform: scale(1.0567);
+  }
+}
+
+@media (max-width: 1023px) {
+  .next {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 640px) {
+  .nextCopy h2 {
+    font-size: clamp(28px, 9.16vw, 36px);
+    line-height: 1.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nextImage,
+  .nextHover {
+    transition: none;
+  }
+}

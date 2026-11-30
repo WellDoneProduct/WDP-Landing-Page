@@ -1,0 +1,248 @@
+.detail {
+  --gutter: 40px;
+  --content-gap: 100px;
+  --figure-gap: 64px;
+  color: #5b6478;
+  background: white;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 656px;
+  margin-top: -64px;
+  padding: 60px 20px 40px;
+  overflow: hidden;
+  color: #f9fafb;
+  text-align: center;
+  background: #043f98;
+}
+
+.heroPhoto,
+.heroPhoto img,
+.hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.heroPhoto img {
+  object-fit: cover;
+}
+
+.hero::after {
+  content: '';
+  background: linear-gradient(rgba(0, 102, 255, .8), rgba(4, 63, 152, .8));
+  pointer-events: none;
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 40px;
+  width: min(100%, 666px);
+}
+
+.heroCopy h1 {
+  width: min(100%, 444.084px);
+}
+
+.heroCopy h1 img,
+.artwork,
+.artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.heroCopy .description {
+  font-size: 18px;
+  line-height: 27px;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.description > span > span {
+  display: block;
+}
+
+.mobileDescription,
+.stackedCaption {
+  display: none;
+}
+
+.body {
+  display: grid;
+  gap: var(--content-gap);
+  width: min(1040px, calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+  padding-block: 80px 120px;
+}
+
+.body > dl > div {
+  grid-template-columns: 110px minmax(0, 1fr);
+  align-items: center;
+}
+
+.body > dl dd {
+  line-height: 14px;
+}
+
+.overview {
+  display: grid;
+  gap: 16px;
+}
+
+.overview h2 {
+  color: var(--color-primary, #0048ff);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.copy,
+.copy span {
+  font-size: 18px;
+  line-height: 28px;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.overview p span {
+  display: block;
+}
+
+.features {
+  display: grid;
+  gap: var(--figure-gap);
+}
+
+.features figure {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.features figcaption {
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.policies {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 1023px) {
+  .detail {
+    --figure-gap: 48px;
+  }
+
+  .hero {
+    min-height: 426px;
+  }
+
+  .heroCopy {
+    width: min(100%, 592px);
+  }
+
+  .heroCopy h1 {
+    width: min(100%, 322.968px);
+  }
+
+  .heroCopy .description {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .body {
+    padding-block: 64px 80px;
+  }
+
+  .overview p span {
+    display: inline;
+  }
+
+  .policies {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .sideCaption {
+    display: none;
+  }
+
+  .stackedCaption {
+    display: inline;
+  }
+}
+
+@media (640px < width <= 1023px) {
+  .delegation span {
+    display: block;
+  }
+}
+
+@media (max-width: 360px) {
+  .description > .mobileDescription > span {
+    display: inline;
+  }
+}
+
+@media (max-width: 640px) {
+  .detail {
+    --gutter: 20px;
+    --content-gap: 64px;
+    --figure-gap: 32px;
+  }
+
+  .hero {
+    min-height: 605px;
+    padding-block: 64px;
+  }
+
+  .heroCopy {
+    width: min(100%, 353px);
+  }
+
+  .heroCopy h1 {
+    width: min(100%, 262.413px);
+  }
+
+  .wideDescription {
+    display: none;
+  }
+
+  .mobileDescription {
+    display: block;
+  }
+
+  .body {
+    padding-block: 40px 80px;
+  }
+
+  .body > dl > div {
+    grid-template-columns: min(110px, 35%) minmax(0, 1fr);
+  }
+
+  .policies {
+    gap: 8px;
+  }
+
+  .features figcaption {
+    font-size: 12px;
+  }
+
+  .features .delegation {
+    margin-top: 32px;
+  }
+}

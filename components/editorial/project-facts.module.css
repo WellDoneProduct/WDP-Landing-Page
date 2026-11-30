@@ -1,0 +1,35 @@
+.facts {
+  display: grid;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: 20px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #f9fafb;
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 28px;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .facts {
+    grid-template-rows: auto;
+    grid-auto-flow: row;
+  }
+
+  .facts > div {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+}

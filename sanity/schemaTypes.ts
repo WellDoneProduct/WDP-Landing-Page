@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { SERVICES } from '../lib/services';
+import { designedPortfolioSlugs } from '../lib/portfolio-case-copy';
 
 const imageFields = [defineField({ name: 'alt', title: '대체 텍스트', type: 'string', description: '이미지를 보지 못하는 방문자에게 설명할 내용입니다.', validation: rule => rule.required() })];
 const richText = defineType({
@@ -86,7 +87,27 @@ const project = defineType({
     defineField({ name: 'scope', title: '제작 범위', type: 'string', group: 'details' }),
     defineField({ name: 'client', title: '클라이언트', type: 'string', group: 'details' }),
     defineField({ name: 'overview', title: '프로젝트 개요 (Overview)', type: 'text', rows: 6, group: 'body', validation: rule => rule.custom((value, context) => context.document?.status === 'public' && !value ? '공개하려면 Overview를 입력해주세요.' : true) }),
-    defineField({ name: 'body', title: '상세 본문·이미지', type: 'richText', group: 'body', description: '텍스트, 전체 너비 이미지, 이미지 3장 갤러리를 원하는 순서로 추가하세요. 상단의 상세 미리보기에서 현재 작성 내용을 확인할 수 있습니다.', validation: rule => rule.custom((value, context) => context.document?.status === 'public' && (!Array.isArray(value) || value.length === 0) ? '공개하려면 상세 콘텐츠를 입력해주세요.' : true) }),
+    defineField({
+      name: 'caseStudyCopy', title: '디자인 상세 본문', type: 'object', group: 'body',
+      description: '시안에 맞춘 상세 페이지의 프로젝트명과 각 섹션의 본문을 수정합니다.',
+      hidden: ({ document }) => !designedPortfolioSlugs.includes((document?.slug as { current?: string } | undefined)?.current ?? ''),
+      fields: [
+        defineField({ name: 'projectName', title: '상세에 표시할 프로젝트명', type: 'string' }),
+        defineField({ name: 'sections', title: '본문 섹션', type: 'array', of: [
+          defineArrayMember({
+            name: 'portfolioCopySection', title: '본문 섹션', type: 'object',
+            fields: [
+              defineField({ name: 'slot', type: 'string', hidden: true, readOnly: true }),
+              defineField({ name: 'label', title: '섹션 이름', type: 'string', readOnly: true }),
+              defineField({ name: 'paragraphs', title: '문단', type: 'array', of: [{ type: 'text' }], validation: rule => rule.required().min(1) }),
+              defineField({ name: 'points', title: '글머리 항목', type: 'array', of: [{ type: 'string' }], hidden: ({ parent }) => !Array.isArray(parent?.points) }),
+            ],
+            preview: { select: { title: 'label' } },
+          }),
+        ] }),
+      ],
+    }),
+    defineField({ name: 'body', title: '상세 본문·이미지', type: 'richText', group: 'body', description: '디자인 상세를 사용하는 프로젝트에서는 이 내용이 기존 섹션 뒤에 추가됩니다.', validation: rule => rule.custom((value, context) => context.document?.status === 'public' && !((context.document?.caseStudyCopy as { sections?: unknown[] } | undefined)?.sections?.length && designedPortfolioSlugs.includes((context.document?.slug as { current?: string } | undefined)?.current ?? '')) && (!Array.isArray(value) || value.length === 0) ? '공개하려면 상세 콘텐츠를 입력해주세요.' : true) }),
     defineField({ name: 'related', title: '다른 프로젝트 둘러보기', type: 'array', of: [{ type: 'reference', to: [{ type: 'project' }] }], group: 'body', description: '비우면 나머지 프로젝트를 표시 순서대로 보여줍니다.' }),
   ], orderings: [{ title: '표시 순서', name: 'order', by: [{ field: 'order', direction: 'asc' }] }], preview: { select: { title: 'title', status: 'status', media: 'thumbnail' }, prepare: ({ title, status, media }) => ({ title, subtitle: status === 'public' ? '공개' : '준비 중 · 상세 비공개', media }) },
 });

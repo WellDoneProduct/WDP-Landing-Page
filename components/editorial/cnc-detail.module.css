@@ -1,0 +1,306 @@
+.detail {
+  --gutter: 40px;
+  --content-gap: 100px;
+  --section-gap: 64px;
+  color: #5b6478;
+  background: white;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  min-height: 656px;
+  margin-top: -64px;
+  padding: 178px 20px 48px;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+  background: #a65472;
+}
+
+.heroPhoto,
+.heroPhoto img,
+.hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.heroPhoto img {
+  object-fit: cover;
+}
+
+.hero::after {
+  content: '';
+  background: rgba(193, 55, 96, .48);
+  pointer-events: none;
+}
+
+.heroCopy,
+.brand {
+  display: grid;
+  justify-items: center;
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 692px);
+  gap: 32px;
+}
+
+.brand {
+  width: 100%;
+  gap: 45px;
+}
+
+.heroMark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: white;
+}
+
+.heroMark img {
+  width: 70.3125%;
+  height: auto;
+  transform: translate(.5px, .28px);
+}
+
+.brand h1 {
+  display: grid;
+  grid-template-columns: minmax(0, 331.516fr) minmax(0, 320.767fr);
+  align-items: center;
+  column-gap: 5.74%;
+  width: min(100%, 692px);
+}
+
+.brand h1 img,
+.artwork,
+.artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.description,
+.description span {
+  font-size: 18px;
+  line-height: 30px;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.description > span > span {
+  display: block;
+}
+
+.mobileDescription {
+  display: none;
+}
+
+.body {
+  display: grid;
+  gap: var(--content-gap);
+  width: min(1040px, calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+  padding-block: 80px 326px;
+}
+
+.body > dl > div {
+  grid-template-columns: 110px minmax(0, 1fr);
+}
+
+.overview,
+.feature {
+  display: grid;
+  gap: var(--section-gap);
+}
+
+.overviewCopy {
+  display: grid;
+  gap: 16px;
+}
+
+.overviewCopy h2 {
+  color: var(--color-primary, #0048ff);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.crealCopy {
+  display: grid;
+  gap: 32px;
+}
+
+.copy,
+.copy span {
+  font-size: 18px;
+  line-height: 28px;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.copy span {
+  display: block;
+}
+
+@media (max-width: 1023px) {
+  .detail {
+    --section-gap: 48px;
+  }
+
+  .hero {
+    min-height: 426px;
+    align-content: center;
+    padding-block: 76px 38px;
+  }
+
+  .heroCopy {
+    gap: 24px;
+  }
+
+  .brand {
+    gap: 20px;
+  }
+
+  .brand h1 {
+    width: min(100%, 400px);
+  }
+
+  .heroMark {
+    width: 40px;
+    height: 40px;
+    border-radius: 12.5px;
+  }
+
+  .heroMark img {
+    transform: translate(.31px, .17px);
+  }
+
+  .description,
+  .description span {
+    font-size: 16px;
+    line-height: 26px;
+    font-weight: 500;
+  }
+
+  .body {
+    padding-block: 64px 131px;
+  }
+
+  .body > dl > div {
+    grid-template-columns: min(80px, 32%) minmax(0, 1fr);
+  }
+
+  .crealCopy {
+    gap: 10px;
+  }
+
+  .crealCopy .copy span,
+  .overviewCopy .copy span {
+    display: inline;
+  }
+
+  .overviewCopy .copy span:last-child {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .detail {
+    --gutter: 20px;
+    --content-gap: 64px;
+    --section-gap: 32px;
+  }
+
+  .hero {
+    min-height: 605px;
+    padding-block: 64px;
+  }
+
+  .heroCopy {
+    gap: 40px;
+  }
+
+  .brand {
+    gap: 28px;
+  }
+
+  .brand h1 {
+    width: min(100%, 333.123px);
+  }
+
+  .heroMark {
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+  }
+
+  .heroMark img {
+    transform: translate(.5px, .28px);
+  }
+
+  .description,
+  .description span {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+  }
+
+  .wideDescription {
+    display: none;
+  }
+
+  .mobileDescription {
+    display: block;
+  }
+
+  .body {
+    padding-block: 40px 46px;
+  }
+
+  .body > dl > div {
+    grid-template-columns: min(110px, 36%) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .body > dl > div:first-child {
+    min-height: 36px;
+    align-items: start;
+    line-height: 18px;
+  }
+
+  .body > dl dd {
+    line-height: 18px;
+  }
+
+  .overview {
+    gap: 48px;
+  }
+
+  .overviewCopy .copy span:last-child {
+    display: inline;
+  }
+
+  .crealCopy {
+    gap: 32px;
+  }
+
+  .feature + .feature {
+    margin-top: -32px;
+  }
+}
+
+@media (max-width: 360px) {
+  .description > .mobileDescription > span {
+    display: inline;
+  }
+}
