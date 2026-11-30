@@ -6,9 +6,11 @@ import { yonseiCaseStudy } from '../lib/yonsei-case-study';
 import { ajouCaseStudy } from '../lib/ajou-case-study';
 import { koreamedixCaseStudy } from '../lib/koreamedix-case-study';
 import { cncCaseStudy } from '../lib/cnc-case-study';
+import { higherCaseStudy, higherSlug } from '../lib/higher-case-study';
 
 const client = getCliClient({ apiVersion: '2026-11-06' }).withConfig({ useCdn: false, perspective: 'raw' });
 const mode = process.env.WDP_REGISTER_PORTFOLIO || 'check';
+const targetSlug = process.env.WDP_REGISTER_PORTFOLIO_SLUG;
 
 function section(slot: string, label: string, paragraphs: string[], points?: string[]) {
   return { _key: slot, _type: 'portfolioCopySection', slot, label, paragraphs, ...(points ? { points } : {}) };
@@ -38,6 +40,9 @@ const entries = [
     section('composition', 'C-REAL 스케치 보정', [cncCaseStudy.composition.join('\n')]),
     section('website', '공식 웹사이트와 미술적성검사', [cncCaseStudy.website.join('\n')]),
   ] },
+  { slug: higherSlug, name: higherCaseStudy.projectName, copy: higherCaseStudy, sections:
+    Object.entries(higherCaseStudy.sections).map(([slot, { label, paragraphs }]) => section(slot, label, paragraphs)),
+  },
 ];
 
 type ExistingProject = {
@@ -65,6 +70,8 @@ async function main() {
   const { projectId, dataset, token } = client.config();
   if (projectId !== 'r3e6hitc' || dataset !== 'development' || !token) throw new Error('개발용 Sanity 데이터셋과 로그인 권한이 필요합니다.');
   if (!['check', 'stage', 'publish'].includes(mode)) throw new Error('지원하지 않는 등록 모드입니다.');
+  const selected = targetSlug ? entries.filter(entry => entry.slug === targetSlug) : entries;
+  if (!selected.length) throw new Error('등록할 포트폴리오 주소를 확인해주세요.');
   const documents = await client.fetch<ExistingProject[]>(`*[_type == "project" && slug.current in $slugs]{
     _id, _rev, title, "slug":slug.current, status, category, "thumbnail":thumbnail.asset._ref, order,
     "fields":{
@@ -74,9 +81,9 @@ async function main() {
       "heroImage": defined(heroImage.asset._ref), "heroMobileImage": defined(heroMobileImage.asset._ref),
       "caseStudyCopy": count(coalesce(caseStudyCopy.sections,[]))>0
     }
-  }`, { slugs: entries.map(entry => entry.slug) });
+  }`, { slugs: selected.map(entry => entry.slug) });
 
-  const matched = entries.map(entry => {
+  const matched = selected.map(entry => {
     const candidates = documents.filter(item => item.slug === entry.slug);
     const document = candidates[0];
     if (candidates.length !== 1 || !document || document._id.startsWith('drafts.') || document._id.startsWith('versions.') || !document.category || !document.thumbnail || !Number.isInteger(document.order)) {
