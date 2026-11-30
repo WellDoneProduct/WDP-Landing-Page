@@ -3,9 +3,10 @@ import { sanityImageUrl, sanitySrcSet } from '@/lib/sanity-image';
 import { titleText } from '@/lib/title-text';
 import styles from './next-project.module.css';
 
-export default function NextProject({ project }: { project: Project }) {
+export default function NextProject({ project, className }: { project: Project; className?: string }) {
   const title = titleText(project.title);
   const thumbnail = project.thumbnail?.url;
+  const classes = className ? `${styles.next} ${className}` : styles.next;
   const content = (
     <>
       {thumbnail && (
@@ -22,8 +23,8 @@ export default function NextProject({ project }: { project: Project }) {
     </>
   );
   return project.status === 'public' ? (
-    <a className={styles.next} href={`/portfolio/${project.slug}`}>{content}</a>
+    <a className={classes} href={`/portfolio/${project.slug}`}>{content}</a>
   ) : (
-    <section className={styles.next}>{content}</section>
+    <section className={classes}>{content}</section>
   );
 }
