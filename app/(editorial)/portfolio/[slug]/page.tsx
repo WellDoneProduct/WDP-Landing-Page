@@ -18,10 +18,13 @@ export async function generateMetadata({ params }: Props) {
 export default async function PortfolioDetail({ params }: Props) {
   const project = await getProject((await params).slug); if (!project) notFound();
   const projects = await getProjects();
-  const CaseStudy = caseStudyPages.get(project.slug)?.Detail;
-  if (CaseStudy) {
+  const caseStudy = caseStudyPages.get(project.slug);
+  if (caseStudy) {
+    const { Detail: CaseStudy, nextProjectSlug } = caseStudy;
     const index = projects.findIndex(candidate => candidate._id === project._id);
-    const nextProject = index >= 0 ? projects[index + 1] : undefined;
+    const nextProject = nextProjectSlug
+      ? projects.find(candidate => candidate.slug === nextProjectSlug)
+      : index >= 0 ? projects[index + 1] : undefined;
     return <><SiteHeader theme="hero" /><CaseStudy project={project} nextProject={nextProject} /></>;
   }
   const related = projects.filter(p => p._id !== project._id && (!project.related?.length || project.related.includes(p._id)));

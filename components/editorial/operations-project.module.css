@@ -1,0 +1,303 @@
+.detail {
+  --gutter: 40px;
+  --block-gap: 100px;
+  --section-gap: 64px;
+  --gallery-gap: 20px;
+  color: #5b6478;
+  background: white;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 656px;
+  margin-top: -64px;
+  padding: 44px 20px;
+  overflow: hidden;
+  background: #b75a26;
+  color: #fff;
+  text-align: center;
+}
+
+.detail[data-project="mediorder"] .hero {
+  background: #367cdb;
+}
+
+.heroPhoto,
+.heroPhoto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.heroPhoto img {
+  object-fit: cover;
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 40px;
+  width: min(100%, 692px);
+  transform: translateY(10px);
+}
+
+.brand {
+  display: grid;
+  justify-items: center;
+  gap: 45px;
+  width: 100%;
+}
+
+.brand h1 img {
+  display: block;
+  width: min(100vw - 40px, 512px);
+  height: auto;
+}
+
+.detail[data-project="mediorder"] .heroCopy {
+  gap: 32px;
+  transform: translateY(-21px);
+}
+
+.detail[data-project="mediorder"] .brand h1 img {
+  width: min(100vw - 40px, 600px);
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: white;
+}
+
+.mark img {
+  width: 70%;
+  height: auto;
+}
+
+.description {
+  font-size: 18px;
+  line-height: 27px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.wideDescription > span,
+.mobileDescription > span {
+  display: block;
+}
+
+.mobileDescription {
+  display: none;
+}
+
+.body {
+  display: grid;
+  gap: var(--block-gap);
+  width: min(1040px, calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+  padding-block: 80px 120px;
+}
+
+.body > dl > div {
+  grid-template-columns: min(110px, 38%) minmax(0, 1fr);
+}
+
+.overview,
+.overviewCopy,
+.feature,
+.copy {
+  display: grid;
+}
+
+.overview,
+.feature {
+  gap: var(--section-gap);
+}
+
+.overviewCopy {
+  gap: 16px;
+}
+
+.overview h2 {
+  color: var(--color-primary, #0048ff);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.copy {
+  gap: 12px;
+  font-size: 18px;
+  line-height: 28px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.artwork,
+.artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.figure {
+  margin: 0;
+}
+
+.figure figcaption {
+  margin-top: 8px;
+  color: #5b6478;
+  font-size: 14px;
+  line-height: 22px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.detail[data-project="nbridge"] .feature:has([data-artwork="work-orders"]) {
+  margin-top: calc(var(--section-gap) - var(--block-gap));
+}
+
+.introGallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "laptop phone" "glass phone";
+  align-items: start;
+  gap: var(--gallery-gap);
+}
+
+.introGallery [data-artwork="laptop"] {
+  grid-area: laptop;
+}
+
+.introGallery [data-artwork="glass"] {
+  grid-area: glass;
+}
+
+.introGallery [data-artwork="phone"] {
+  grid-area: phone;
+}
+
+@media (max-width: 1023px) {
+  .detail {
+    --section-gap: 48px;
+    --gallery-gap: 8px;
+  }
+
+  .hero {
+    min-height: 426px;
+  }
+
+  .brand {
+    gap: 20px;
+  }
+
+  .brand h1 img {
+    width: min(100vw - 40px, 262px);
+  }
+
+  .detail[data-project="mediorder"] .heroCopy {
+    gap: 24px;
+    transform: translateY(-12px);
+  }
+
+  .detail[data-project="mediorder"] .brand h1 img {
+    width: min(100vw - 40px, 400px);
+  }
+
+  .mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 12.5px;
+  }
+
+  .description {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .body {
+    padding-block: 64px 80px;
+  }
+}
+
+@media (max-width: 640px) {
+  .detail {
+    --gutter: 20px;
+    --block-gap: 64px;
+    --section-gap: 32px;
+  }
+
+  .hero {
+    min-height: 605px;
+  }
+
+  .heroCopy,
+  .detail[data-project="mediorder"] .heroCopy {
+    gap: 40px;
+    transform: none;
+  }
+
+  .brand {
+    gap: 28px;
+  }
+
+  .detail[data-project="mediorder"] .brand h1 img {
+    width: min(100vw - 40px, 311px);
+  }
+
+  .mark {
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+  }
+
+  .wideDescription {
+    display: none;
+  }
+
+  .mobileDescription {
+    display: inline;
+  }
+
+  .body {
+    padding-block: 40px 52px;
+  }
+
+  .body > dl > div {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+
+  .overview {
+    gap: 48px;
+  }
+
+  .copy {
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -.08px;
+  }
+
+  .figure figcaption {
+    font-size: 12px;
+    line-height: 20px;
+  }
+
+  .introGallery {
+    grid-template-areas: "laptop glass" "phone phone";
+  }
+}
+
+@media (max-width: 350px) {
+  .mobileDescription > span {
+    display: inline;
+  }
+}

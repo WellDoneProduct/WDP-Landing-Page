@@ -42,7 +42,8 @@ const projectAssets = [
   ['koreamedix', '한국메딕스', '의료기기', 'imgFrame1410119027.png', 'imgKoreamedix1.png', 260, 'rgba(8,26,59,.5)'],
   ['cnc', 'C&C 미술학원', '교육', 'imgFrame2147228381.png', 'cnc.svg', 260, 'rgba(47,2,38,.5)'],
   ['higher', 'HIGHER', '뷰티·미용', 'imgFrame1410119028.png', 'imgGroup2.svg', 220, 'rgba(34,39,41,.5)'],
-  ['aimesz', 'aimesz', '패션', 'imgFrame2147228382.png', 'aimesz.svg', 234, 'rgba(31,31,31,.4)'],
+  ['nbridge', 'Nbridge', '제조', 'nbridge-thumbnail.webp', 'nbridge-logo.png', 196.727, 'linear-gradient(180deg,rgba(255,102,0,.16) 24.085%,rgba(240,95,0,.8) 100%)'],
+  ['mediorder', '메디오더', '수·발주', 'mediorder-thumbnail.webp', 'mediorder-logo.svg', 293, 'rgba(0,102,255,.6)'],
 ] as const;
 export const starterProjects: Project[] = projectAssets.map(([slug, title, category, bg, logo, logoWidth, tint], order) => ({
   _id: `project-${slug}`, slug, title, category, order, status: 'comingSoon', service: '웹/앱 서비스 개발', description: '', period: '', scope: '', client: '', tags: [], overview: '', body: [],

@@ -10,6 +10,8 @@ import { yonseiCaseStudy, yonseiSlug } from './yonsei-case-study';
 import { ajouCaseStudy, ajouSlug } from './ajou-case-study';
 import { koreamedixCaseStudy, koreamedixSlug } from './koreamedix-case-study';
 import { cncCaseStudy, cncSlug } from './cnc-case-study';
+import { higherCaseStudy, higherSlug } from './higher-case-study';
+import { mediorderCaseStudy, mediorderSlug, nbridgeCaseStudy, nbridgeSlug } from './operations-case-studies';
 
 const previewCaseStudies = new Map<string, Pick<Project, 'description' | 'period' | 'scope' | 'client' | 'overview'>>([
   [youmesSlug, youmesCaseStudy],
@@ -17,6 +19,9 @@ const previewCaseStudies = new Map<string, Pick<Project, 'description' | 'period
   [ajouSlug, ajouCaseStudy],
   [koreamedixSlug, koreamedixCaseStudy],
   [cncSlug, cncCaseStudy],
+  [higherSlug, higherCaseStudy],
+  [nbridgeSlug, nbridgeCaseStudy],
+  [mediorderSlug, mediorderCaseStudy],
 ]);
 
 const localDesignPreview = process.env.NODE_ENV === 'development' && process.env.WDP_LOCAL_DESIGN_PREVIEW === 'true';
