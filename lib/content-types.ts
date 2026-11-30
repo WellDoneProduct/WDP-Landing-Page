@@ -13,6 +13,8 @@ export type PostLink = { slug: string; title: string };
 export type PostRelatedNews = { title: string; url: string };
 export type PostConsultation = { enabled?: boolean; title?: string; description?: string; label?: string };
 export type Post = { _id: string; _updatedAt?: string; slug: string; title: string; category: string; publishedAt: string; thumbnail?: ContentImage; cover?: ContentImage; excerpt?: string; body: ContentBlock[]; contentUpdatedAt?: string; tags?: string[]; author?: Person; consultation?: PostConsultation; sources?: PostSource[]; relatedPosts?: PostLink[]; relatedServices?: string[]; relatedProjects?: PostLink[]; relatedNews?: PostRelatedNews[]; seoTitle?: string; seoDescription?: string; ogImage?: ContentImage };
-export type Project = { _id: string; slug: string; title: string; category: string; service: string; description: string; period: string; scope: string; client: string; tags: string[]; order: number; status: 'comingSoon' | 'public'; thumbnail: ContentImage; logo?: ContentImage; logoWidth?: number; tint?: string; heroImage?: ContentImage; heroMobileImage?: ContentImage; overview: string; body: ContentBlock[]; related?: string[] };
+export type PortfolioCopySection = { slot: string; paragraphs: string[]; points?: string[] };
+export type PortfolioCaseCopy = { projectName?: string; sections?: PortfolioCopySection[] };
+export type Project = { _id: string; slug: string; title: string; category: string; service: string; description: string; period: string; scope: string; client: string; tags: string[]; order: number; status: 'comingSoon' | 'public'; thumbnail: ContentImage; logo?: ContentImage; logoWidth?: number; tint?: string; heroImage?: ContentImage; heroMobileImage?: ContentImage; overview: string; body: ContentBlock[]; related?: string[]; caseStudyCopy?: PortfolioCaseCopy };
 
 export type NewsItem = { _id: string; title: string; publishedAt: string; url: string; thumbnail: ContentImage };

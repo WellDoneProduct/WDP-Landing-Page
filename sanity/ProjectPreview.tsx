@@ -12,6 +12,7 @@ type DraftBlock =
   | { _key: string; _type: 'contentImage'; image?: DraftImage; caption?: string }
   | { _key: string; _type: 'imageGallery'; images?: DraftImage[]; caption?: string };
 type ProjectDraft = Partial<Omit<Project, 'body' | 'heroImage' | 'heroMobileImage' | 'thumbnail' | 'logo' | 'related' | 'slug'>> & {
+  slug?: { current?: string };
   heroImage?: DraftImage;
   heroMobileImage?: DraftImage;
   body?: DraftBlock[];
@@ -52,7 +53,7 @@ const ProjectPreview: UserViewComponent = ({ document, documentId }) => {
     });
     return {
       _id: documentId,
-      slug: '',
+      slug: draft.slug?.current ?? '',
       title: draft.title || '프로젝트 이름',
       status: draft.status ?? 'comingSoon',
       order: draft.order ?? 0,
@@ -69,6 +70,7 @@ const ProjectPreview: UserViewComponent = ({ document, documentId }) => {
       heroMobileImage: image(draft.heroMobileImage),
       related: draft.related?.map(item => item._ref),
       body,
+      caseStudyCopy: draft.caseStudyCopy,
     };
   }, [documentId, draft, images]);
 
