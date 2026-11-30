@@ -1,0 +1,293 @@
+.detail {
+  --page-gutter: 40px;
+  --gallery-gap: 20px;
+  --content-gap: 100px;
+  --section-gap: 64px;
+  color: #5b6478;
+  background: white;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  min-height: 656px;
+  padding: 178px 20px 48px;
+  margin-top: -64px;
+  overflow: hidden;
+  background: #061933;
+  color: #f9fafb;
+  text-align: center;
+}
+
+.heroPhoto,
+.heroPhoto img,
+.hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.heroPhoto img {
+  object-fit: cover;
+}
+
+.hero::after {
+  content: '';
+  background: rgba(6, 25, 51, .7);
+  pointer-events: none;
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  width: min(100%, 692px);
+}
+
+.heroMark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  margin-bottom: 45px;
+  background: white;
+}
+
+.heroMark img {
+  display: block;
+  width: auto;
+  height: 65.625%;
+}
+
+.heroCopy h1 {
+  width: min(100%, 559px);
+  margin: 0;
+}
+
+.heroCopy h1 img,
+.artwork,
+.artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.heroCopy .description {
+  margin-top: 32px;
+  font-size: 18px;
+  line-height: 27px;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.description span {
+  display: block;
+}
+
+.body {
+  display: grid;
+  gap: var(--content-gap);
+  width: min(1040px, calc(100% - 2 * var(--page-gutter)));
+  padding-block: 80px 123px;
+  margin-inline: auto;
+}
+
+.body :is(.overviewCopy, .technicalCopy, .clinicalCopy) {
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.body :is(.overviewCopy p, .overviewCopy span, .technicalCopy p, .technicalCopy span, .clinicalCopy) {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.body > dl > div {
+  grid-template-columns: 110px minmax(0, 1fr);
+}
+
+.overview,
+.features {
+  display: grid;
+  gap: var(--section-gap);
+}
+
+.introGallery,
+.introStack,
+.phones,
+.clinicGallery {
+  display: grid;
+  align-items: start;
+  gap: var(--gallery-gap);
+}
+
+.introGallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.overviewCopy h2 {
+  margin-bottom: 16px;
+  color: var(--color-primary, #0048ff);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.overviewCopy p {
+  max-width: 778px;
+}
+
+.overviewCopy span,
+.technicalCopy span {
+  display: block;
+}
+
+.phones {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.technicalCopy {
+  display: grid;
+  gap: 32px;
+  margin-bottom: 36px;
+}
+
+.clinicGallery {
+  grid-template-columns: minmax(0, 610.85fr) minmax(0, 409.15fr);
+  align-items: stretch;
+}
+
+.clinicGallery > :last-child {
+  position: relative;
+  overflow: hidden;
+}
+
+.clinicGallery > :last-child img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+@media (max-width: 1023px) {
+  .detail {
+    --gallery-gap: 8px;
+    --section-gap: 48px;
+  }
+
+  .hero {
+    min-height: 426px;
+    padding-top: 90px;
+  }
+
+  .heroMark {
+    width: 40px;
+    height: 40px;
+    border-radius: 12.5px;
+    margin-bottom: 20px;
+  }
+
+  .heroCopy h1 {
+    width: min(100%, 419.44px);
+  }
+
+  .heroCopy .description {
+    margin-top: 24px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .body {
+    padding-block: 64px 124px;
+  }
+
+  .overviewCopy span {
+    display: inline;
+  }
+
+  .phones {
+    gap: 20px;
+    padding-inline-end: 7px;
+  }
+
+  .technicalCopy {
+    gap: 10px;
+    margin-bottom: 0;
+  }
+
+  .clinicGallery {
+    grid-template-columns: minmax(0, 394.773fr) minmax(0, 261.227fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .detail {
+    --page-gutter: 20px;
+    --content-gap: 64px;
+    --section-gap: 32px;
+  }
+
+  .hero {
+    min-height: 605px;
+    align-content: center;
+    padding-block: 64px;
+  }
+
+  .heroMark {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 28px;
+    border-radius: 20px;
+  }
+
+  .heroCopy h1 {
+    width: min(100%, 320px);
+  }
+
+  .heroCopy .description {
+    margin-top: 40px;
+  }
+
+  .description span {
+    display: inline;
+  }
+
+  .body {
+    padding-block: 40px 162px;
+  }
+
+  .overview {
+    gap: 48px;
+  }
+
+  .introGallery,
+  .clinicGallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .phones {
+    padding-inline-end: 0;
+    margin-inline-end: -13px;
+  }
+
+  .technicalCopy {
+    gap: 32px;
+  }
+
+  .clinicGallery > :last-child img {
+    position: static;
+    height: auto;
+  }
+
+  .body .clinicalCopy {
+    margin-top: 32px;
+  }
+}

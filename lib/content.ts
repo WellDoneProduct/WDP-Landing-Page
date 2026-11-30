@@ -5,6 +5,19 @@ import { isIndexable } from './seo';
 import { demoPosts, starterProjects, categories } from './demo-content';
 import { withHighlightedCode } from './highlight-code';
 import type { Post, Project, NewsItem } from './content-types';
+import { youmesCaseStudy, youmesSlug } from './youmes-case-study';
+import { yonseiCaseStudy, yonseiSlug } from './yonsei-case-study';
+import { ajouCaseStudy, ajouSlug } from './ajou-case-study';
+import { koreamedixCaseStudy, koreamedixSlug } from './koreamedix-case-study';
+import { cncCaseStudy, cncSlug } from './cnc-case-study';
+
+const previewCaseStudies = new Map<string, Pick<Project, 'description' | 'period' | 'scope' | 'client' | 'overview'>>([
+  [youmesSlug, youmesCaseStudy],
+  [yonseiSlug, yonseiCaseStudy],
+  [ajouSlug, ajouCaseStudy],
+  [koreamedixSlug, koreamedixCaseStudy],
+  [cncSlug, cncCaseStudy],
+]);
 
 const localDesignPreview = process.env.NODE_ENV === 'development' && process.env.WDP_LOCAL_DESIGN_PREVIEW === 'true';
 const projectId = localDesignPreview ? undefined : process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
@@ -42,14 +55,22 @@ export const getPost = cache(async (slug: string): Promise<Post | undefined> => 
 });
 export const getCategories = cache(async (): Promise<string[]> => client ? client.fetch(`*[_type == "blogCategory" && ${published}] | order(order asc, title asc).title`, {}, options) : categories);
 export const getProjects = cache(async (): Promise<Project[]> => {
-  if (!client) return starterProjects;
+  if (!client) {
+    if (!isDesignPreview) return starterProjects;
+    return starterProjects.map(project => {
+      const study = previewCaseStudies.get(project.slug);
+      if (!study) return project;
+      const { description, period, scope, client, overview } = study;
+      return { ...project, description, period, scope, client, overview, status: 'public' };
+    });
+  }
   const projects: Project[] = await client.fetch(`*[_type == "project" && ${published} && defined(slug.current)] | order(order asc, _id asc) {${projectFields}, "body": []}`, {}, options);
   // Keep the existing portfolio cards until production portfolio content is published.
   return projects.length || process.env.NEXT_PUBLIC_SANITY_DATASET !== 'production' ? projects : starterProjects;
 });
 export const getProject = cache(async (slug: string): Promise<Project | undefined> => {
-  if (!client) return undefined;
-  const project: Project | null = await client.fetch(`*[_type == "project" && ${published} && slug.current == $slug && status == "public"][0]{${projectFields}, ${body}}`, { slug }, options);
+  if (!client) return isDesignPreview ? (await getProjects()).find(project => project.slug === slug && project.status === 'public') : undefined;
+  const project: Project | null = await client.fetch(`*[_type == "project" && ${published} && slug.current == $slug && status == "public"][0]{${projectFields}, caseStudyCopy, ${body}}`, { slug }, options);
   return project ? { ...project, body: await withHighlightedCode(project.body) } : undefined;
 });
 
