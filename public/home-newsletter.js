@@ -71,9 +71,6 @@
       });
       const receipt = await response.json();
       if (!response.ok || receipt.ok !== true) throw new Error('subscription failed');
-      if (receipt.analytics_event_id) {
-        window.wdpAnalytics?.track('newsletter_signup', { form_id: 'newsletter_home', event_id: receipt.analytics_event_id });
-      }
       requestId = undefined;
       form.reset();
       notice.replaceChildren(confirmation.content.cloneNode(true));

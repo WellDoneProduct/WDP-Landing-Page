@@ -25,6 +25,7 @@ export const GET = async () => {
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>`)
     .replace('>무료 상담 신청</a', '>30분 무료 상담받기</a')
+    .replaceAll('href="/#cta"', 'href="#cta"')
     .replace('<!-- HOME_SPLASH -->', `<div class="splash" id="splash" aria-hidden="true"><div id="splashLogo" class="splash-logo"></div></div>
       <script src="/splash-motion.js" defer></script>`)
     .replace('</head>', `<script>try{if(location.hash==="#cta"||sessionStorage.getItem("wdp:splash:seen")==="1")document.documentElement.classList.add("splash-seen")}catch{}</script>

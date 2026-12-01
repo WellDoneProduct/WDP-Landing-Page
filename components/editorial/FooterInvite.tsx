@@ -7,6 +7,6 @@ const portfolioWithoutInvite = ['/portfolio', ...designedPortfolioSlugs.map(slug
 
 export default function FooterInvite({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const hideInvite = pathname === '/news' || portfolioWithoutInvite.includes(pathname) || pathname === '/blog' || pathname.startsWith('/blog/');
+  const hideInvite = pathname === '/privacy' || pathname === '/news' || portfolioWithoutInvite.includes(pathname) || pathname === '/blog' || pathname.startsWith('/blog/');
   return hideInvite ? null : children;
 }
