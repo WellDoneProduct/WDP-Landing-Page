@@ -121,18 +121,19 @@
     button.disabled = true;
     button.textContent = '전송 중...';
     try {
+      const reportSuccess = analytics?.beginConsultation?.();
       const requestId = await requestIdFor(fields);
-      const payload = { ...fields, requestId, analytics_context: analytics?.consultationPayload?.(formId) ?? null };
+      const payload = { ...fields, requestId, analytics_context: null };
       const response = await fetch('/api/contact', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
       });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok || data.result !== 'success') {
+      if (!response.ok || data.result !== 'success' || data.saved !== true) {
         trackError(response.status === 422 ? 'validation' : 'server');
         alert(data.error || '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.');
         return;
       }
-      if (payload.analytics_context) analytics?.trackConsultationSuccess?.(data);
+      reportSuccess?.(data);
       confirmAttempt(requestId);
       form.reset();
       delete form.dataset.analyticsError;

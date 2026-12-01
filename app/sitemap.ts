@@ -8,7 +8,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!isIndexable) return [];
   const [posts, projects] = await Promise.all([getPosts(), getProjects()]);
   return [
-    ...['/', '/blog', '/portfolio', '/news', ...SERVICES.map(service => serviceUrl(service.slug))].map(path => ({url: absoluteUrl(path)})),
+    ...['/', '/blog', '/portfolio', '/news', '/privacy', ...SERVICES.map(service => serviceUrl(service.slug))].map(path => ({url: absoluteUrl(path)})),
     ...posts.map(post => ({url: absoluteUrl(`/blog/${post.slug}`), lastModified: post.contentUpdatedAt || post.publishedAt})),
     ...projects.filter(project => project.status === 'public').map(project => ({url: absoluteUrl(`/portfolio/${project.slug}`)})),
   ];
