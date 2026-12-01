@@ -1,29 +1,57 @@
-/** Optional binding. Add the documented data attributes, call once per rendered route,
- * and call the returned cleanup before route replacement/unmount/consent withdrawal.
- * Never reads field values, textContent, href queries, or sends form success automatically.
- */
-export function bindAnalyticsDom(analytics, root=document) {
-  const cleanups=[], observed=new Map();
-  const props=el=>Object.fromEntries(['form_id','content_id','cta_location','service_type','plan_tier','resource_id','billing_cycle','faq_id','scenario_id'].map(k=>[k,el.getAttribute('data-analytics-'+k.replaceAll('_','-'))]).filter(([,v])=>v));
-  const click=e=>{const el=e.target.closest?.('[data-analytics-event]');if(!el||!root.contains(el))return;
-    const name=el.getAttribute('data-analytics-event');
-    if(['consultation_cta_click','start_click','service_select','file_download_click','demo_citation_click'].includes(name))analytics.track(name,props(el));
+// These listeners use registered attributes only. Field values and link URLs never enter an event.
+export function bindAnalyticsDom(analytics) {
+  const observed = new Map();
+
+  const click = event => {
+    const link = event.target.closest?.('[data-analytics-event="consultation_cta_click"]');
+    if (link) analytics.track('consultation_cta_click', {
+      form_id: link.dataset.analyticsFormId,
+      cta_location: link.dataset.analyticsCtaLocation,
+    });
   };
-  root.addEventListener('click',click);cleanups.push(()=>root.removeEventListener('click',click));
-  const input=e=>{const form=e.target.closest?.('[data-analytics-form]');if(form&&root.contains(form)&&e.isTrusted)analytics.track('consultation_form_start',{form_id:form.getAttribute('data-analytics-form')});};
-  root.addEventListener('input',input);root.addEventListener('change',input);
-  cleanups.push(()=>{root.removeEventListener('input',input);root.removeEventListener('change',input);});
-  if(typeof IntersectionObserver!=='undefined'){
-    const io=new IntersectionObserver(entries=>{for(const entry of entries){
-      const el=entry.target;clearTimeout(observed.get(el));observed.delete(el);
-      if(entry.isIntersecting&&entry.intersectionRatio>=0.5&&document.visibilityState==='visible') {
-        observed.set(el,setTimeout(()=>{observed.delete(el);if(document.visibilityState==='visible')analytics.track('consultation_form_view',{form_id:el.getAttribute('data-analytics-form-view')});},1000));
-      }
-    }},{threshold:[0,0.5]});
-    const targets=[...root.querySelectorAll('[data-analytics-form-view]')];targets.forEach(el=>io.observe(el));
-    const visibility=()=>{for(const timer of observed.values())clearTimeout(timer);observed.clear();if(document.visibilityState==='visible')targets.forEach(el=>{io.unobserve(el);io.observe(el);});};
-    document.addEventListener('visibilitychange',visibility);
-    cleanups.push(()=>{io.disconnect();for(const timer of observed.values())clearTimeout(timer);document.removeEventListener('visibilitychange',visibility);});
+  const input = event => {
+    const form = event.target.closest?.('[data-analytics-form]');
+    if (form && event.isTrusted) analytics.track('consultation_form_start', { form_id: form.dataset.analyticsForm });
+  };
+  document.addEventListener('click', click);
+  document.addEventListener('input', input);
+  document.addEventListener('change', input);
+
+  function clearTimers() {
+    for (const timer of observed.values()) clearTimeout(timer);
+    observed.clear();
   }
-  return ()=>cleanups.forEach(f=>f());
+  const targets = [...document.querySelectorAll('[data-analytics-form-view]')];
+  const observer = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
+    for (const { target, isIntersecting, intersectionRatio } of entries) {
+      clearTimeout(observed.get(target));
+      observed.delete(target);
+      if (!isIntersecting || intersectionRatio < 0.5 || document.visibilityState !== 'visible') continue;
+      observed.set(target, setTimeout(() => {
+        observed.delete(target);
+        if (document.visibilityState === 'visible') analytics.track('consultation_form_view', {
+          form_id: target.dataset.analyticsFormView,
+        });
+      }, 1000));
+    }
+  }, { threshold: [0, 0.5] }) : undefined;
+  for (const target of targets) observer?.observe(target);
+  const refresh = () => {
+    clearTimers();
+    if (document.visibilityState === 'visible') {
+      for (const target of targets) {
+        observer?.unobserve(target);
+        observer?.observe(target);
+      }
+    }
+  };
+  document.addEventListener('visibilitychange', refresh);
+  return () => {
+    document.removeEventListener('click', click);
+    document.removeEventListener('input', input);
+    document.removeEventListener('change', input);
+    document.removeEventListener('visibilitychange', refresh);
+    observer?.disconnect();
+    clearTimers();
+  };
 }
