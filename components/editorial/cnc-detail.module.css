@@ -10,11 +10,10 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  justify-items: center;
-  align-content: start;
+  place-items: center;
   min-height: 656px;
   margin-top: -64px;
-  padding: 178px 20px 48px;
+  padding: 64px 20px;
   overflow: hidden;
   color: white;
   text-align: center;
@@ -40,48 +39,24 @@
   pointer-events: none;
 }
 
-.heroCopy,
-.brand {
-  display: grid;
-  justify-items: center;
-}
-
 .heroCopy {
   position: relative;
   z-index: 1;
+  display: grid;
+  justify-items: center;
   width: min(100%, 692px);
-  gap: 32px;
+  gap: 40px;
 }
 
 .brand {
-  width: 100%;
-  gap: 45px;
-}
-
-.heroMark {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 20px;
-  background: white;
-}
-
-.heroMark img {
-  width: 70.3125%;
-  height: auto;
-  transform: translate(.5px, .28px);
-}
-
-.brand h1 {
   display: grid;
   grid-template-columns: minmax(0, 331.516fr) minmax(0, 320.767fr);
   align-items: center;
   column-gap: 5.74%;
-  width: min(100%, 692px);
+  width: min(100%, 516px);
 }
 
-.brand h1 img,
+.brand img,
 .artwork,
 .artwork img {
   display: block;
@@ -159,30 +134,10 @@
 
   .hero {
     min-height: 426px;
-    align-content: center;
-    padding-block: 76px 38px;
-  }
-
-  .heroCopy {
-    gap: 24px;
   }
 
   .brand {
-    gap: 20px;
-  }
-
-  .brand h1 {
     width: min(100%, 400px);
-  }
-
-  .heroMark {
-    width: 40px;
-    height: 40px;
-    border-radius: 12.5px;
-  }
-
-  .heroMark img {
-    transform: translate(.31px, .17px);
   }
 
   .description,
@@ -227,25 +182,11 @@
   }
 
   .heroCopy {
-    gap: 40px;
-  }
-
-  .brand {
     gap: 28px;
   }
 
-  .brand h1 {
-    width: min(100%, 333.123px);
-  }
-
-  .heroMark {
-    width: 64px;
-    height: 64px;
-    border-radius: 20px;
-  }
-
-  .heroMark img {
-    transform: translate(.5px, .28px);
+  .brand {
+    width: min(100%, 290px);
   }
 
   .description,

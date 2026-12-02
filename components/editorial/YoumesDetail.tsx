@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { Project } from '@/lib/content-types';
 import { titleText } from '@/lib/title-text';
 import { youmesCaseStudy } from '@/lib/youmes-case-study';
@@ -45,12 +46,8 @@ export default function YoumesDetail({ project, nextProject }: { project: Projec
           <img src={`${artPath}hero-photo.webp`} alt="" width="2160" height="984" fetchPriority="high" decoding="async" />
         </picture>
         <div className={styles.heroCopy}>
-          <div className={styles.heroMark}>
-            <img src={`${artPath}mark.svg`} alt="" width="35" height="40" />
-          </div>
           <h1>
-            <img className={styles.heroWordmark} src={`${artPath}wordmark.svg`}
-              alt={titleText(project.title)} width="616" height="120" />
+            <Image src={`${artPath}hero-wordmark.svg`} alt={titleText(project.title)} width={575} height={112} unoptimized />
           </h1>
           <p>{description}</p>
         </div>

@@ -42,15 +42,10 @@ export default function CncDetail({ project, nextProject }: { project: Project; 
       <section className={styles.hero} data-dark-hero>
         <Artwork name="hero" />
         <div className={styles.heroCopy}>
-          <div className={styles.brand}>
-            <div className={styles.heroMark}>
-              <img src={`${artPath}mark.svg`} width={45} height={47} alt="" />
-            </div>
-            <h1 aria-label={titleText(project.title)}>
-              <img src={`${artPath}wordmark.svg`} width={332} height={125} alt="" />
-              <img src={`${artPath}wordmark-ko.svg`} width={321} height={79} alt="" />
-            </h1>
-          </div>
+          <h1 className={styles.brand} aria-label={titleText(project.title)}>
+            <img src={`${artPath}wordmark.svg`} width={332} height={125} alt="" />
+            <img src={`${artPath}wordmark-ko.svg`} width={321} height={79} alt="" />
+          </h1>
           <p className={styles.description}>
             {description === study.description ? (
               <>

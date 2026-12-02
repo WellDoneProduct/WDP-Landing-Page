@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { Project } from '@/lib/content-types';
 import { titleText } from '@/lib/title-text';
 import { ajouCaseStudy } from '@/lib/ajou-case-study';
@@ -46,11 +47,8 @@ export default function AjouDetail({ project, nextProject }: { project: Project;
       <section className={styles.hero} data-dark-hero>
         <Artwork name="hero" />
         <div className={styles.heroCopy}>
-          <div className={styles.heroMark}>
-            <img src={`${artPath}mark.svg`} alt="" width={22} height={42} />
-          </div>
           <h1>
-            <img src={`${artPath}wordmark.svg`} alt={titleText(project.title)} width={559} height={136} />
+            <Image src={`${artPath}hero-wordmark.svg`} alt={titleText(project.title)} width={400} height={138} unoptimized />
           </h1>
           <p className={styles.description}>
             {description === ajouCaseStudy.description
