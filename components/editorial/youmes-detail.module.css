@@ -13,7 +13,8 @@
   isolation: isolate;
   display: grid;
   place-items: center;
-  height: 656px;
+  min-height: 656px;
+  padding-block: 64px;
   margin-top: -64px;
   text-align: center;
   color: white;
@@ -47,40 +48,20 @@
   display: grid;
   justify-items: center;
   width: min(692px, calc(100% - 40px));
-  margin-top: 15px;
-}
-
-.heroMark {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  aspect-ratio: 1;
-  border-radius: 20px;
-  margin-bottom: 45px;
-  background: white;
-}
-
-.heroMark img {
-  display: block;
-  width: 55.1%;
-  height: auto;
-  transform: translate(-3%, 5%);
 }
 
 .heroCopy h1 {
-  display: grid;
-  justify-items: center;
-  width: 100%;
+  width: min(100%, 490px);
 }
 
-.heroWordmark {
+.heroCopy h1 img {
   display: block;
-  width: min(100%, 616px);
+  width: 100%;
   height: auto;
 }
 
 .heroCopy p {
-  margin-top: 32px;
+  margin-top: 40px;
   max-width: 640px;
   font-size: 18px;
   line-height: 27px;
@@ -151,25 +132,15 @@
   }
 
   .hero {
-    height: 426px;
+    min-height: 426px;
+    padding-block: 76px 38px;
   }
 
-  .heroCopy {
-    margin-top: 38px;
-  }
-
-  .heroMark {
-    width: 40px;
-    border-radius: 12.5px;
-    margin-bottom: 20px;
-  }
-
-  .heroWordmark {
-    width: min(100%, 360px);
+  .heroCopy h1 {
+    width: min(100%, 324px);
   }
 
   .heroCopy p {
-    margin-top: 24px;
     max-width: 600px;
     font-size: 16px;
     line-height: 25.6px;
@@ -198,25 +169,16 @@
   }
 
   .hero {
-    height: 605px;
+    min-height: 605px;
+    padding-block: 64px;
   }
 
-  .heroCopy {
-    margin-top: 0;
-  }
-
-  .heroMark {
-    width: 64px;
-    margin-bottom: 28px;
-    border-radius: 20px;
-  }
-
-  .heroWordmark {
-    width: min(100%, 308px);
+  .heroCopy h1 {
+    width: min(100%, 248px);
   }
 
   .heroCopy p {
-    margin-top: 40px;
+    margin-top: 28px;
     font-weight: 400;
     line-height: 24px;
     white-space: pre-line;

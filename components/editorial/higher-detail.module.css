@@ -46,12 +46,18 @@
   z-index: 1;
   display: grid;
   justify-items: center;
-  gap: 32px;
+  gap: 40px;
   width: min(100%, 692px);
+}
+
+.heroCopy h1 {
+  width: min(100%, 308px);
 }
 
 .heroCopy h1 img {
   display: block;
+  width: 100%;
+  height: auto;
 }
 
 .description {
@@ -142,8 +148,8 @@
     min-height: 426px;
   }
 
-  .heroCopy {
-    gap: 24px;
+  .heroCopy h1 {
+    width: min(100%, 238px);
   }
 
   .description {
@@ -171,9 +177,12 @@
     object-position: center;
   }
 
-  .heroCopy h1 img {
-    width: 200px;
-    height: auto;
+  .heroCopy {
+    gap: 28px;
+  }
+
+  .heroCopy h1 {
+    width: min(100%, 206px);
   }
 
   .description,
