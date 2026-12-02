@@ -63,13 +63,11 @@ export default function OperationsProjectDetail({ project, nextProject }: { proj
       <section className={styles.hero} data-dark-hero>
         <Artwork slug={slug} name="hero" alt="" />
         <div className={styles.heroCopy}>
-          <div className={styles.brand}>
-            {!isNbridge && <div className={styles.mark}><Image src="/editorial/mediorder/mark.svg" width={45} height={20} alt="" unoptimized loading="eager" /></div>}
-            <h1 aria-label={projectName}>
-              {isNbridge ? <Image src="/editorial/nbridge/wordmark.png" width={541} height={132} alt="" unoptimized loading="eager" />
-                : <Image src="/editorial/mediorder/wordmark.svg" width={600} height={63} alt="" unoptimized loading="eager" />}
-            </h1>
-          </div>
+          <h1 className={styles.brand}>
+            {isNbridge
+              ? <Image src="/editorial/nbridge/wordmark.png" width={541} height={132} alt={projectName} unoptimized />
+              : <Image src="/editorial/mediorder/hero-wordmark.svg" width={587} height={56} alt={projectName} unoptimized />}
+          </h1>
           <p className={styles.description}>
             {description === study.description ? (
               <>

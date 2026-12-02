@@ -49,24 +49,8 @@
   width: min(100%, 692px);
 }
 
-.heroMark {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 20px;
-  margin-bottom: 45px;
-  background: white;
-}
-
-.heroMark img {
-  display: block;
-  width: auto;
-  height: 65.625%;
-}
-
 .heroCopy h1 {
-  width: min(100%, 559px);
+  width: min(100%, 400px);
   margin: 0;
 }
 
@@ -188,15 +172,8 @@
     padding-top: 90px;
   }
 
-  .heroMark {
-    width: 40px;
-    height: 40px;
-    border-radius: 12.5px;
-    margin-bottom: 20px;
-  }
-
   .heroCopy h1 {
-    width: min(100%, 419.44px);
+    width: min(100%, 344px);
   }
 
   .heroCopy .description {
@@ -241,19 +218,12 @@
     padding-block: 64px;
   }
 
-  .heroMark {
-    width: 64px;
-    height: 64px;
-    margin-bottom: 28px;
-    border-radius: 20px;
-  }
-
   .heroCopy h1 {
-    width: min(100%, 320px);
+    width: min(100%, 270px);
   }
 
   .heroCopy .description {
-    margin-top: 40px;
+    margin-top: 28px;
   }
 
   .description span {

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { Project } from '@/lib/content-types';
 import { titleText } from '@/lib/title-text';
 import { yonseiCaseStudy } from '@/lib/yonsei-case-study';
@@ -53,10 +54,9 @@ export default function YonseiDetail({ project, nextProject }: { project: Projec
       <section className={styles.hero} data-dark-hero>
         <Artwork name="hero" />
         <div className={styles.heroCopy}>
-          <div className={styles.heroMark}>
-            <img src={`${artPath}mark.svg`} alt="" width="36" height="35" />
-          </div>
-          <h1>{titleText(project.title)}</h1>
+          <h1>
+            <Image src={`${artPath}hero-wordmark.svg`} alt={titleText(project.title)} width={720} height={69} unoptimized />
+          </h1>
           <p className={defaultDescription ? styles.heroDescription : undefined}>{description}</p>
           {defaultDescription && <p className={styles.heroDescriptionMobile}>{yonseiCaseStudy.mobileDescription}</p>}
         </div>

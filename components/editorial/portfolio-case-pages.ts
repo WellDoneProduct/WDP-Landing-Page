@@ -13,13 +13,13 @@ import { cncCaseStudy, cncSlug } from '@/lib/cnc-case-study';
 import { higherCaseStudy, higherSlug } from '@/lib/higher-case-study';
 import { mediorderCaseStudy, mediorderSlug, nbridgeCaseStudy, nbridgeSlug } from '@/lib/operations-case-studies';
 
-export const caseStudyPages = new Map<string, { Detail: typeof YoumesDetail; description: string; nextProjectSlug?: string }>([
+export const caseStudyPages = new Map<string, { Detail: typeof YoumesDetail; description: string }>([
   [youmesSlug, { Detail: YoumesDetail, description: youmesCaseStudy.description }],
   [yonseiSlug, { Detail: YonseiDetail, description: yonseiCaseStudy.description }],
   [ajouSlug, { Detail: AjouDetail, description: ajouCaseStudy.description }],
   [koreamedixSlug, { Detail: KoreamedixDetail, description: koreamedixCaseStudy.description }],
   [cncSlug, { Detail: CncDetail, description: cncCaseStudy.description }],
-  [higherSlug, { Detail: HigherDetail, description: higherCaseStudy.description, nextProjectSlug: yonseiSlug }],
-  [nbridgeSlug, { Detail: OperationsProjectDetail, description: nbridgeCaseStudy.description, nextProjectSlug: yonseiSlug }],
-  [mediorderSlug, { Detail: OperationsProjectDetail, description: mediorderCaseStudy.description, nextProjectSlug: yonseiSlug }],
+  [higherSlug, { Detail: HigherDetail, description: higherCaseStudy.description }],
+  [nbridgeSlug, { Detail: OperationsProjectDetail, description: nbridgeCaseStudy.description }],
+  [mediorderSlug, { Detail: OperationsProjectDetail, description: mediorderCaseStudy.description }],
 ]);
