@@ -15,6 +15,8 @@ export const GET = async () => {
     'utf-8',
   );
   const html = source
+    // Discover the above-the-fold CSS background before styles finish loading.
+    .replace('<head>', '<head><link rel="preload" as="image" href="/Gradient.svg" fetchpriority="high" />')
     .replace('필요한 시스템을 만들고,', 'AI-NATIVE 외주개발사')
     .replace('기존 업무를 AI로 개선합니다', '웰던프로덕트')
     .replace('웹·앱 개발부터 업무 자동화, 시스템 현대화와 전사 AI 환경까지.<br /> 기획·디자인·개발·운영 이관을 함께합니다.',
