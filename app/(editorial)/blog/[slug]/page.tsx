@@ -45,7 +45,7 @@ export default async function BlogDetail({ params }: Props) {
     {'@type': 'BlogPosting', headline: titleText(post.title), datePublished: post.publishedAt, dateModified: modifiedAt(post), description: describe(post), image: shareImage(post), mainEntityOfPage: url, author, publisher: {'@id': `${SITE_URL}/#organization`}, citation: citations.length ? citations : undefined, keywords: postTags(post).length ? postTags(post).join(', ') : undefined},
     {'@type': 'BreadcrumbList', itemListElement: [{name: '홈', item: absoluteUrl('/')}, {name: '블로그', item: absoluteUrl('/blog')}, {name: titleText(post.title), item: url}].map((item, index) => ({'@type': 'ListItem', position: index + 1, ...item}))}
   ]}} /><article>
-    <header className="blog-hero" data-dark-hero>{post.cover?.url && <img className="blog-hero-background" src={sanityImageUrl(post.cover.url, 1600)} srcSet={sanitySrcSet(post.cover.url, [768, 1200, 1600, 2400])} sizes="100vw" alt="" fetchPriority="high" decoding="async" />}
+    <header className="blog-hero" data-dark-hero>{post.cover?.url && <img className="blog-hero-background" src={sanityImageUrl(post.cover.url, 1600)} srcSet={sanitySrcSet(post.cover.url, [480, 768, 960, 1200, 1600, 2400])} sizes="100vw" width={post.cover.width} height={post.cover.height} alt={post.cover.alt?.trim() ?? ''} loading="eager" fetchPriority="high" decoding="async" />}
       <div className="editorial-container blog-hero-text">
         <h1>{titleText(post.title)}</h1>
         <div className="post-byline">
