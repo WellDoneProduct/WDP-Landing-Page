@@ -1,3 +1,8 @@
+// Preserve existing advertised campaign values without collecting arbitrary URL data.
+const creativesFor = site => site.domain === 'welldoneproduct.com'
+  ? ['web_app', 'system', 'modernization', 'ai_management']
+  : [site.creative];
+
 const searchSources = new Map([
   ['google.com', 'google'], ['www.google.com', 'google'], ['www.google.co.kr', 'google'],
   ['bing.com', 'bing'], ['www.bing.com', 'bing'],
@@ -18,7 +23,7 @@ export function marketingValues(site, catalog) {
     st_source: ['direct', 'instagram', 'google', 'bing', 'naver', 'daum', 'newsletter'],
     st_medium: ['none', 'paid_social', 'organic', 'social', 'email'],
     st_campaign: [site.campaign, 'newsletter'],
-    st_content: [site.creative],
+    st_content: creativesFor(site),
   };
 }
 
@@ -32,8 +37,8 @@ export function normalizeLanding({ href, referrer, navigationType, initialPage, 
   let attr = { st_source: 'direct', st_medium: 'none' };
   let recognized = false;
 
-  if (!sameSite && utm[0] === 'instagram' && utm[1] === 'paid_social' && utm[2] === site.campaign && utm[3] === site.creative) {
-    attr = { st_source: 'instagram', st_medium: 'paid_social', st_campaign: site.campaign, st_content: site.creative };
+  if (!sameSite && utm[0] === 'instagram' && utm[1] === 'paid_social' && utm[2] === site.campaign && creativesFor(site).includes(utm[3])) {
+    attr = { st_source: 'instagram', st_medium: 'paid_social', st_campaign: site.campaign, st_content: utm[3] };
     recognized = true;
   } else if (!sameSite && utm[0] === 'newsletter' && utm[1] === 'email' && utm[2] === 'newsletter') {
     attr = { st_source: 'newsletter', st_medium: 'email', st_campaign: 'newsletter' };
