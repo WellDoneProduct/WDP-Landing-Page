@@ -14,7 +14,15 @@ export const GET = async () => {
     path.join(process.cwd(), 'public/ai-native.html'),
     'utf-8',
   );
+  // The separately deployed development site uses a production build, so NODE_ENV is not a feature flag.
+  const moaDevelopment = process.env.WDP_ENVIRONMENT === 'development'
+    && process.env.NEXT_PUBLIC_SANITY_DATASET === 'development';
+  const moaAssets = moaDevelopment
+    ? '<link rel="stylesheet" href="/moa-development/launcher.css" />'
+      + '<script src="/moa-development/launcher.js" data-wdp-moa-development defer></script>'
+    : '';
   const html = source
+    .replace('</head>', `${moaAssets}</head>`)
     // Discover the above-the-fold CSS background before styles finish loading.
     .replace('<head>', '<head><link rel="preload" as="image" href="/Gradient.svg" fetchpriority="high" />')
     .replace('필요한 시스템을 만들고,', 'AI-NATIVE 외주개발사')
