@@ -17,9 +17,10 @@
 .moa-conversation .mc-head{position:relative;flex:none;padding:16px var(--mc-inset) 20px;text-align:center}
 .moa-conversation .mc-character{display:grid;justify-items:center;gap:0}
 .moa-conversation .mc-character-state{max-width:calc(100% - 88px);line-height:20px;margin-top:-11px}
-.moa-conversation .mc-close{
+/* The landing page flattens button radii globally; the close control is circular. */
+#wdp-moa-local .moa-conversation .mc-close{
   position:absolute;right:var(--mc-inset);top:50%;translate:0 -50%;display:grid;place-items:center;
-  width:42px;height:42px;padding:8px;border:1px solid var(--mc-border);border-radius:50%;background:white;cursor:pointer
+  width:42px;height:42px;padding:8px;border:1px solid var(--mc-border);border-radius:50%!important;background:white;cursor:pointer
 }
 .moa-conversation .mc-close img{width:24px;height:24px;pointer-events:none}
 .moa-conversation .mc-close:hover{background:#f4f7fb}
@@ -103,3 +104,12 @@
 .moa-conversation .mc-privacy-copy :is(h4,p,ul){margin:0 0 8px}
 .moa-conversation .mc-privacy-copy ul{padding-inline-start:17px}
 .moa-conversation:is([data-phase=intake],[data-phase=complete]) .mc-footer{justify-content:flex-end;gap:8px;border-top:1px solid #dee3ea}
+
+
+/* Wrap the contextual placeholder inside the field; retain readable mobile input text. */
+.moa-conversation .mc-answer{min-width:0}
+.moa-conversation .mc-answer .mc-response{display:block;font-size:14px;line-height:22px;min-height:62px;max-height:106px;resize:none;overflow-y:auto;word-break:keep-all;overflow-wrap:anywhere}
+.moa-conversation .mc-answer-support{display:flex;justify-content:flex-end;margin-top:4px;color:#616978}
+.moa-conversation #moa-answer-count{font-size:12px;line-height:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.moa-conversation .mc-answer .mc-response{font-size:16px}}
+@media(max-width:380px){.moa-conversation .mc-answer .mc-response{min-height:84px}}
