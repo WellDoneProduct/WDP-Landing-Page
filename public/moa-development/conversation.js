@@ -57,7 +57,7 @@ function field(label,value,placeholder,update,where,multiline=false){
  const l=document.createElement('label');l.className='mc-label';l.textContent=label;
  const el=document.createElement(multiline?'textarea':'input');
  if(multiline)el.rows=3;else el.type='text';
- el.value=value;el.placeholder=placeholder;el.maxLength=700;el.addEventListener('input',()=>update(el.value));
+ el.value=value;el.placeholder=placeholder;el.maxLength=700;if(update)el.addEventListener('input',()=>update(el.value));
  l.append(el);where.append(l);return el;
 }
 const answerLimit=300;
@@ -68,7 +68,7 @@ function sizeAnswer(input){
 }
 function answerField(update){
  const wrap=document.createElement('div');wrap.className='mc-answer';
- const input=field('프로젝트 설명',draft,'어떤 걸 만들고 싶은지 적어주세요',()=>{},wrap,true);
+ const input=field('프로젝트 설명',draft,products[branch].sample,null,wrap,true);
  const onInput=(event)=>{
    if(event.isComposing)return;
    if(input.value.length>answerLimit)input.value=input.value.slice(0,answerLimit).replace(/[\uD800-\uDBFF]$/, '');
@@ -81,10 +81,9 @@ function answerField(update){
  input.addEventListener('compositionend',onInput);
  input.className='mc-response';input.rows=2;input.maxLength=answerLimit;
  const note=document.createElement('div');note.className='mc-answer-support';
- const example=document.createElement('p');example.id='moa-answer-example';example.textContent=products[branch].sample.replace(/^예\)\s*/, '예: ');
  const count=document.createElement('span');count.id='moa-answer-count';count.textContent=draft.length+' / '+answerLimit;
- input.setAttribute('aria-describedby',example.id+' '+count.id);
- note.append(example,count);wrap.append(note);choices.append(wrap);
+ input.setAttribute('aria-describedby',count.id);
+ note.append(count);wrap.append(note);choices.append(wrap);
  return input;
 }
 function draw({end=false}={}){
