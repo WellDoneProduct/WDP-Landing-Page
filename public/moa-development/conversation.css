@@ -17,9 +17,10 @@
 .moa-conversation .mc-head{position:relative;flex:none;padding:16px var(--mc-inset) 20px;text-align:center}
 .moa-conversation .mc-character{display:grid;justify-items:center;gap:0}
 .moa-conversation .mc-character-state{max-width:calc(100% - 88px);line-height:20px;margin-top:-11px}
-.moa-conversation .mc-close{
+/* The landing page flattens button radii globally; the close control is circular. */
+#wdp-moa-local .moa-conversation .mc-close{
   position:absolute;right:var(--mc-inset);top:50%;translate:0 -50%;display:grid;place-items:center;
-  width:42px;height:42px;padding:8px;border:1px solid var(--mc-border);border-radius:50%;background:white;cursor:pointer
+  width:42px;height:42px;padding:8px;border:1px solid var(--mc-border);border-radius:50%!important;background:white;cursor:pointer
 }
 .moa-conversation .mc-close img{width:24px;height:24px;pointer-events:none}
 .moa-conversation .mc-close:hover{background:#f4f7fb}
