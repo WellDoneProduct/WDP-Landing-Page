@@ -103,3 +103,12 @@
 .moa-conversation .mc-privacy-copy :is(h4,p,ul){margin:0 0 8px}
 .moa-conversation .mc-privacy-copy ul{padding-inline-start:17px}
 .moa-conversation:is([data-phase=intake],[data-phase=complete]) .mc-footer{justify-content:flex-end;gap:8px;border-top:1px solid #dee3ea}
+
+
+/* The branch example stays visible while typing; mobile control text stays at 16px. */
+.moa-conversation .mc-answer{min-width:0}
+.moa-conversation .mc-answer .mc-response{display:block;font-size:14px;line-height:22px;min-height:62px;max-height:106px;resize:none;overflow-y:auto}
+.moa-conversation .mc-answer-support{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;margin-top:6px;color:#616978}
+.moa-conversation .mc-answer-support p{margin:0;font-size:13px;line-height:19px;word-break:keep-all;overflow-wrap:anywhere}
+.moa-conversation #moa-answer-count{font-size:12px;line-height:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.moa-conversation .mc-answer .mc-response{font-size:16px}}

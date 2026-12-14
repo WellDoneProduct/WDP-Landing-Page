@@ -60,11 +60,38 @@ function field(label,value,placeholder,update,where,multiline=false){
  el.value=value;el.placeholder=placeholder;el.maxLength=700;el.addEventListener('input',()=>update(el.value));
  l.append(el);where.append(l);return el;
 }
+const answerLimit=300;
+function sizeAnswer(input){
+ if(!input||!input.offsetWidth)return;
+ input.style.height='0px';
+ input.style.height=input.scrollHeight+'px';
+}
+function answerField(update){
+ const wrap=document.createElement('div');wrap.className='mc-answer';
+ const input=field('프로젝트 설명',draft,'어떤 걸 만들고 싶은지 적어주세요',()=>{},wrap,true);
+ const onInput=(event)=>{
+   if(event.isComposing)return;
+   if(input.value.length>answerLimit)input.value=input.value.slice(0,answerLimit).replace(/[\uD800-\uDBFF]$/, '');
+   draft=input.value;
+   count.textContent=draft.length+' / '+answerLimit;
+   sizeAnswer(input);
+   update(draft);
+ };
+ input.addEventListener('input',onInput);
+ input.addEventListener('compositionend',onInput);
+ input.className='mc-response';input.rows=2;input.maxLength=answerLimit;
+ const note=document.createElement('div');note.className='mc-answer-support';
+ const example=document.createElement('p');example.id='moa-answer-example';example.textContent=products[branch].sample.replace(/^예\)\s*/, '예: ');
+ const count=document.createElement('span');count.id='moa-answer-count';count.textContent=draft.length+' / '+answerLimit;
+ input.setAttribute('aria-describedby',example.id+' '+count.id);
+ note.append(example,count);wrap.append(note);choices.append(wrap);
+ return input;
+}
 function draw({end=false}={}){
  const prev=scroll.scrollTop;
  log.replaceChildren();choices.replaceChildren();actions.replaceChildren();footer.replaceChildren();
  panel.dataset.step=String(step);panel.dataset.phase=step===3?(testComplete?'complete':'intake'):step===2?'result':branch<0?'choose':busy?'busy':'describe';
- q('.mc-character-state').textContent=busy?'내용을 정리하고 있어요':step===3?(testComplete?'테스트 완료':'상담 신청 정보를 입력해 주세요'):step===2?'내용을 확인해 주세요':branch<0?'첫 번째 질문에 답변해 주세요':'프로젝트를 한 줄로 설명해 주세요';
+ q('.mc-character-state').textContent=busy?'내용을 정리하고 있어요':step===3?(testComplete?'테스트 완료':'상담 신청 정보를 입력해 주세요'):step===2?'내용을 확인해 주세요':branch<0?'첫 번째 질문에 답변해 주세요':'구상 중인 프로젝트를 설명해 주세요';
  mascot.dataset.mood=busy?'thinking':step===1?'waiting':step===2?'ready':'idle';
  if(step<3){
   line('아직 생각이 정리되지 않았어도 괜찮아요.\n어떤 프로젝트를 구상하고 계신가요?','moa');
@@ -75,7 +102,7 @@ function draw({end=false}={}){
  if(step===1&&branch<0){
    const group=document.createElement('fieldset');group.className='mc-radio-list';
    const legend=document.createElement('legend');legend.className='mc-sr';legend.textContent='어떤 프로젝트를 구상하고 계신가요?';group.append(legend);
-   const next=button('다음',()=>{if(pending>=0){branch=pending;draw({end:true});q('.mc-label input')?.focus({preventScroll:true});}},actions,'primary');next.hidden=pending<0;
+   const next=button('다음',()=>{if(pending>=0){branch=pending;draw({end:true});q('.mc-response')?.focus({preventScroll:true});}},actions,'primary');next.hidden=pending<0;
    products.forEach((item,i)=>{
      const row=document.createElement('label');row.className='mc-radio';
      const option=document.createElement('input');option.type='radio';option.name='moa-project';option.value=String(i);option.checked=i===pending;
@@ -84,8 +111,7 @@ function draw({end=false}={}){
      option.addEventListener('change',()=>{pending=i;next.hidden=false;});
    });choices.append(group);
  }else if(step===1&&!busy){
-   const input=field('프로젝트를 한 줄로 설명해 주세요',draft,products[branch].sample,v=>{next.disabled=!v.trim();},choices);
-   input.addEventListener('input',()=>{draft=input.value;});
+   const input=answerField(v=>{next.disabled=!v.trim();});
    const goBack=(reset)=>{if(reset)pending=-1;branch=-1;draw();(q('.mc-radio input:checked')||q('.mc-radio input'))?.focus({preventScroll:true});};
    button('이전',()=>goBack(false),actions,'back');
    button('다시 선택하기',()=>goBack(true),actions,'outline');
@@ -105,7 +131,7 @@ function draw({end=false}={}){
      button('닫기',()=>hide(true),footer,'primary');
    }else renderIntake();
  }
- place();scroll.scrollTop=end?scroll.scrollHeight:prev;
+ place();sizeAnswer(q('.mc-response'));scroll.scrollTop=end?scroll.scrollHeight:prev;
 }
 function arrange(){
  if(busy||consumed||!draft.trim())return;
@@ -236,7 +262,7 @@ function place(){
 }
 function show(){
  placement='';panel.hidden=false;host.dataset.chatOpen='';grip.setAttribute('aria-expanded','true');
- tip.hidden=true;place();closeBtn.focus({preventScroll:true});
+ tip.hidden=true;place();sizeAnswer(q('.mc-response'));closeBtn.focus({preventScroll:true});
 }
 function hide(focus){
  if(panel.hidden)return;
@@ -249,6 +275,6 @@ host.addEventListener('wdp:moa-open',()=>{tip.hidden=true;if(panel.hidden)show()
 document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!grip.contains(e.target)&&!tip.contains(e.target))hide(false);},true);
 panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();hide(true);}});
 host.addEventListener('wdp:moa-position',schedulePlace);
-window.addEventListener('resize',schedulePlace);window.visualViewport?.addEventListener('resize',schedulePlace);window.visualViewport?.addEventListener('scroll',schedulePlace);
+window.addEventListener('resize',()=>{sizeAnswer(q('.mc-response'));schedulePlace();});window.visualViewport?.addEventListener('resize',schedulePlace);window.visualViewport?.addEventListener('scroll',schedulePlace);
 if(typeof ResizeObserver==='function')new ResizeObserver(schedulePlace).observe(panel);
 })();
