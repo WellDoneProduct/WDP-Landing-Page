@@ -132,7 +132,9 @@ function renderIntake(){
  // The source form supplies labels, field types, order and required status. No data is sent.
  const auto={company:'organization',name:'name',position:'organization-title',email:'email',phone:'tel'};
  for(const key of fields){
-   const source=original.querySelector('#'+key),label=original.querySelector('label[for="'+key+'"]');
+   const source=original.querySelector('#'+key);
+   // The page's enhanced select redirects its label to the generated picker button.
+   const label=original.querySelector('label[for="'+key+'"], label[for="'+key+'-trigger"]');
    if(!source||!label)continue;
    const wrap=document.createElement('label');wrap.className='mc-label';wrap.append(label.textContent.replace(/\s+/g,' ').trim().replace(/\s*([*(])/,' $1'));
    const el=document.createElement(source.tagName.toLowerCase());el.id='moa-intake-'+key;el.required=source.required;el.placeholder=source.placeholder;el.value=intakeDraft[key]??'';
