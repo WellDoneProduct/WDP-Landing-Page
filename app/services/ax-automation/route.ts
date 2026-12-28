@@ -1,3 +1,4 @@
+import { serviceHead } from '@/lib/service-head';
 import fs from 'node:fs';
 import path from 'node:path';
 import { NextResponse } from 'next/server';
@@ -8,8 +9,7 @@ export function GET() {
   const section = (id: string) => new RegExp(`<section\\b[^>]*id="${id}"[\\s\\S]*?</section>`);
   const html = read('ai-native.html')
     .replace('ai-native-page', 'ai-native-page webapp-page ax-automation-page')
-    .replace(/<title>[\s\S]*?<\/title>/, '<title>AX 업무 자동화 | 웰던프로덕트</title>')
-    .replace(/<meta name="description" content="[^"]*"\s*\/?\s*>/, '<meta name="description" content="자료 확인부터 입력·전달까지, AI로 반복 업무를 자동화합니다. 자동 처리 범위와 담당자가 확인할 단계를 함께 설계합니다.">')
+    .replace(/<head>[\s\S]*?<\/head>/, head => serviceHead(head, 'ax-automation'))
     .replace('필요한 시스템을 만들고,', '자료 확인부터 입력·전달까지,')
     .replace('기존 업무를 AI로 개선합니다', 'AI로 반복 업무를 자동화합니다')
     .replace('웹·앱 개발부터 업무 자동화, 시스템 현대화와 전사 AI 환경까지.<br /> 기획·디자인·개발·운영 이관을 함께합니다.', '문서에서 필요한 정보를 찾고, 업무 규칙에 맞춰 다음 단계로 연결합니다.<br /> 자동으로 처리할 일과 담당자가 확인할 일을 함께 설계합니다.')
