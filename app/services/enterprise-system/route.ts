@@ -1,3 +1,4 @@
+import { serviceHead } from '@/lib/service-head';
 import fs from 'node:fs';
 import path from 'node:path';
 import { NextResponse } from 'next/server';
@@ -11,7 +12,7 @@ export async function GET() {
   let html = read('ai-native.html');
   const section = (id: string) => new RegExp(`<section\\b[^>]*id="${id}"[\\s\\S]*?</section>`);
   html = html.replace('ai-native-page', 'ai-native-page webapp-page enterprise-page')
-    .replace(/<title>[\s\S]*?<\/title>/, '<title>기업 시스템 | 웰던프로덕트</title>')
+    .replace(/<head>[\s\S]*?<\/head>/, head => serviceHead(head, 'enterprise-system'))
     .replace('필요한 시스템을 만들고,', '업무는 이어지고, 현황은 한눈에')
     .replace('기존 업무를 AI로 개선합니다', '우리 회사에 맞는 시스템을 만듭니다')
     .replace('웹·앱 개발부터 업무 자동화, 시스템 현대화와 전사 AI 환경까지.<br /> 기획·디자인·개발·운영 이관을 함께합니다.', '주문·재고·승인처럼 나뉜 업무를 연결하고, 필요한 현황을 함께 확인하도록 설계합니다.<br /> AI로 반복 개발 작업을 줄이고, 전문가는 업무 규칙과 실제 처리 결과를 검증합니다.')
