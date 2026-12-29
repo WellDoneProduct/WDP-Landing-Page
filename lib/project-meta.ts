@@ -10,7 +10,7 @@ export const projectMeta: Record<string, [string[], number, string]> = {
 };
 
 export function projectTerms(slug: string, fallback: string): [string, string][] {
-  if (!Object.hasOwn(projectMeta, slug)) return [['제작 기간', fallback]];
+  if (!Object.hasOwn(projectMeta, slug)) return [['프로젝트 기간', fallback]];
   const [, months, budget] = projectMeta[slug];
-  return [['제작 기간', `${months}개월`], ['금액대', budget]];
+  return [['프로젝트 기간', `${months}개월`], ['금액대', budget]];
 }
