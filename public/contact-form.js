@@ -132,7 +132,7 @@
     try {
       const reportSuccess = analytics?.beginConsultation?.();
       const requestId = await requestIdFor(fields);
-      const payload = { ...fields, requestId, analytics_context: null };
+      const payload = { ...fields, requestId, analytics_context: analytics?.salesContext?.() ?? null };
       const response = await fetch('/api/contact', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
       });
