@@ -20,11 +20,8 @@ const q=s=>panel.querySelector(s),log=q('.mc-log'),choices=q('.mc-choice'),actio
 q('.mc-mascot img').src=new URL('moa-header.png',base).href;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const original=document.getElementById('contactForm');
-const privacyContent=document.querySelector('#privacyModal .privacy-modal-body');
-const marketingContent=document.querySelector('#marketingModal .privacy-modal-body');
-const fields=['company','name','position','email','phone','serviceArea','project','duration','budget'];
 let pending=-1,branch=-1,step=1,draft='',answer='',summary='',busy=false,consumed=false,editing=false;
-let returnStep=1,intakeDraft={},previousSeed='',testComplete=false;
+let previousSeed = '';
 const animatedLines=new Set();
 const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ko',{granularity:'grapheme'}):null;
 function reveal(el,label,key){
@@ -89,8 +86,8 @@ function answerField(update){
 function draw({end=false}={}){
  const prev=scroll.scrollTop;
  log.replaceChildren();choices.replaceChildren();actions.replaceChildren();footer.replaceChildren();
- panel.dataset.step=String(step);panel.dataset.phase=step===3?(testComplete?'complete':'intake'):step===2?'result':branch<0?'choose':busy?'busy':'describe';
- q('.mc-character-state').textContent=busy?'내용을 정리하고 있어요':step===3?(testComplete?'테스트 완료':'상담 신청 정보를 입력해 주세요'):step===2?'내용을 확인해 주세요':branch<0?'첫 번째 질문에 답변해 주세요':'구상 중인 프로젝트를 설명해 주세요';
+ panel.dataset.step=String(step);panel.dataset.phase=step===2?'result':branch<0?'choose':busy?'busy':'describe';
+ q('.mc-character-state').textContent=busy?'내용을 정리하고 있어요':step===2?'내용을 확인해 주세요':branch<0?'첫 번째 질문에 답변해 주세요':'구상 중인 프로젝트를 설명해 주세요';
  mascot.dataset.mood=busy?'thinking':step===1?'waiting':step===2?'ready':'idle';
  if(step<3){
   line('아직 생각이 정리되지 않았어도 괜찮아요.\n어떤 프로젝트를 구상하고 계신가요?','moa');
@@ -123,107 +120,29 @@ function draw({end=false}={}){
    else {const card=document.createElement('div');card.className='mc-summary';reveal(card,summary,'summary');choices.append(card);}
    button(editing?'수정 완료':'내용 수정',()=>{editing=!editing;draw({end:true});if(editing)q('textarea')?.focus({preventScroll:true});},actions,'outline');
    button('상담 신청 계속하기',startIntake,actions,'primary');
- }else if(step===3){
-   if(testComplete){
-     const heading=document.createElement('h3');heading.className='mc-intake-title';heading.textContent='상담 신청 테스트를 완료했어요';heading.tabIndex=-1;choices.append(heading);
-     line('입력한 정보는 전송되지 않았어요. 실제 상담은 접수되지 않았어요.','moa');
-     button('닫기',()=>hide(true),footer,'primary');
-   }else renderIntake();
  }
  place();sizeAnswer(q('.mc-response'));scroll.scrollTop=end?scroll.scrollHeight:prev;
 }
 function arrange(){
  if(busy||consumed||!draft.trim())return;
  consumed=true;busy=true;answer=draft.trim();draw({end:true});
- // Development rehearsal: nothing is sent; the summary preserves the visitor’s input.
  setTimeout(()=>{
   summary=products[branch].heading+'\n'+answer;busy=false;step=2;draw({end:true});
   if(!panel.hidden)q('.primary')?.focus({preventScroll:true});
  },700);
 }
-function startIntake(){
- if(busy)return;
- returnStep=step;
- const nextSeed=(step===2?summary:draft).trim();
- if(intakeDraft.project===undefined||intakeDraft.project===previousSeed)intakeDraft.project=nextSeed;
- previousSeed=nextSeed;
- step=3;testComplete=false;draw();scroll.scrollTop=0;q('.mc-intake-title')?.focus({preventScroll:true});
-}
-function renderIntake(){
- const heading=document.createElement('h3');heading.className='mc-intake-title';heading.tabIndex=-1;heading.textContent='프로젝트 상담 신청';log.append(heading);
- const note=document.createElement('p');note.className='mc-local-note';note.textContent='개발 테스트예요. 실제 정보 대신 예시를 입력해 주세요. 입력한 내용은 전송되지 않아요.';log.append(note);
- if(!original){const p=document.createElement('p');p.textContent='이 화면에서 상담 양식을 불러올 수 없어요.';choices.append(p);return;}
- const form=document.createElement('form');form.id='moa-local-intake';form.className='mc-intake';
- // The source form supplies labels, field types, order and required status. No data is sent.
- const auto={company:'organization',name:'name',position:'organization-title',email:'email',phone:'tel'};
- for(const key of fields){
-   const source=original.querySelector('#'+key);
-   // The page's enhanced select redirects its label to the generated picker button.
-   const label=original.querySelector('label[for="'+key+'"], label[for="'+key+'-trigger"]');
-   if(!source||!label)continue;
-   const wrap=document.createElement('label');wrap.className='mc-label';wrap.append(label.textContent.replace(/\s+/g,' ').trim().replace(/\s*([*(])/,' $1'));
-   const el=document.createElement(source.tagName.toLowerCase());el.id='moa-intake-'+key;el.required=source.required;el.placeholder=source.placeholder;el.value=intakeDraft[key]??'';
-   if(el.tagName==='INPUT'){el.type=source.type;if(auto[key])el.autocomplete=auto[key];}
-   else if(el.tagName==='SELECT'){
-     for(const option of source.options)el.append(new Option(option.text,option.value));
-     el.value=intakeDraft[key]??'';
-   }else{el.rows=3;el.maxLength=3000;}
-   const validate=()=>{
-     const value=el.value.trim();
-     const invalid=el.required&&!value?'필수 항목이에요.':key==='email'&&value&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)?'올바른 이메일 주소를 입력해 주세요.':'';
-     el.setCustomValidity(invalid);
-   };
-   el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{
-     if(key==='phone'){
-       const digits=el.value.replace(/\D/g,'').slice(0,11);
-       const middle=digits.length===11?7:6;
-       el.value=digits.length<4?digits:digits.length<8?digits.slice(0,3)+'-'+digits.slice(3):digits.slice(0,3)+'-'+digits.slice(3,middle)+'-'+digits.slice(middle);
-     }
-     intakeDraft[key]=el.value;validate();
-   });
-   if(el.value)validate();
-   wrap.append(el);form.append(wrap);
- }
- function addConsent({key,copy,required,notice,help}){
-   const group=document.createElement('div');group.className='mc-consent-group';
-   const row=document.createElement('div');row.className='mc-consent-row';
-   const label=document.createElement('label');label.className='mc-consent';
-   const box=document.createElement('input');box.type='checkbox';box.id='moa-intake-'+key;box.name=key;box.required=required;box.checked=intakeDraft[key]===true;
-   box.addEventListener('change',()=>{intakeDraft[key]=box.checked;});
-   const text=document.createElement('span');text.textContent=copy;label.append(box,text);
-   const toggle=document.createElement('button');toggle.type='button';toggle.className='mc-consent-toggle';toggle.textContent='내용 보기';
-   toggle.setAttribute('aria-label',copy+' 내용 보기');toggle.setAttribute('aria-expanded','false');
-   notice.id=box.id+'-notice';notice.className='mc-privacy-copy';notice.hidden=true;
-   toggle.setAttribute('aria-controls',notice.id);
-   toggle.addEventListener('click',()=>{
-     notice.hidden=!notice.hidden;
-     toggle.setAttribute('aria-expanded',String(!notice.hidden));
-     toggle.textContent=notice.hidden?'내용 보기':'내용 접기';
-     toggle.setAttribute('aria-label',copy+' '+toggle.textContent);
-     if(!notice.hidden)notice.scrollIntoView({block:'nearest'});
-   });
-   row.append(label,toggle);group.append(row);
-   if(help){
-     const hint=document.createElement('p');hint.className='mc-consent-help';hint.id=box.id+'-help';hint.textContent=help;
-     box.setAttribute('aria-describedby',hint.id);group.append(hint);
-   }
-   group.append(notice);form.append(group);
- }
- if(!privacyContent||!marketingContent){
-   const unavailable=document.createElement('p');unavailable.textContent='동의 안내를 불러오지 못했어요. 창을 새로고침해 주세요.';
-   choices.append(unavailable);return;
- }
- const privacyCopy=privacyContent.cloneNode(true);
- addConsent({key:'agree',copy:'개인정보 수집·이용에 동의합니다. (필수)',required:true,notice:privacyCopy});
- addConsent({key:'marketing',copy:'광고성 정보 수신 및 마케팅 활용 동의 [선택]',required:false,
-   notice:marketingContent.cloneNode(true),help:original.querySelector('#marketing-hint')?.textContent.trim()});
- form.addEventListener('submit',e=>{
-   e.preventDefault();e.stopPropagation();if(testComplete||!form.reportValidity())return;
-   intakeDraft={};previousSeed='';testComplete=true;draw();scroll.scrollTop=0;q('.mc-intake-title')?.focus({preventScroll:true});
- });
- choices.append(form);
- button('이전',()=>{step=returnStep;draw();scroll.scrollTop=0;q('.primary:not([hidden])')?.focus({preventScroll:true});},footer,'back');
- const submit=button('상담 신청하기',()=>{},footer,'primary');submit.type='submit';submit.setAttribute('form',form.id);
+function startIntake() {
+  if (busy || !original) return;
+  const project = original.querySelector('#project');
+  const seed = (step === 2 ? summary : draft).trim();
+  if (seed && (!project.value.trim() || project.value === previousSeed)) {
+    project.value = seed;
+    previousSeed = seed;
+    project.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  hide(false);
+  original.querySelector('#company').focus({ preventScroll: true });
+  document.getElementById('cta').scrollIntoView({ block: 'start' });
 }
 let placement='', placeFrame=0;
 function schedulePlace(){
@@ -248,7 +167,7 @@ function place(){
    placement=aboveRoom>=belowRoom?'above':'below';
  }
  const side=placement==='left'||placement==='right';
- const room=side||step===3&&w<600?b-t:placement==='above'?aboveRoom:belowRoom;
+ const room=side?b-t:placement==='above'?aboveRoom:belowRoom;
  const maxH=Math.max(1,Math.min(690,b-t,Math.max(Math.min(220,b-t),room)));
  panel.toggleAttribute('data-short',maxH<505);
  panel.style.setProperty('--mc-w',pw+'px');panel.style.setProperty('--mc-h',maxH+'px');

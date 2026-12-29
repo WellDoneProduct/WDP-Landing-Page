@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="4165.41" height="2286.68" viewBox="0 0 4165.41 2286.68" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1430105149">
+<g id="Vector 2900" filter="url(#filter0_f_0_5)">
+<path d="M112.668 168.786L112.668 1411.88L4052.74 1411.88L4052.74 607.45C4038.38 461.229 3877.77 168.786 3350.22 168.786C2690.78 168.786 2163.89 896.06 1694.99 862.217C1226.09 828.373 772.108 168.786 112.668 168.786Z" fill="url(#paint0_linear_0_5)"/>
+</g>
+<g id="Ellipse 5758" filter="url(#filter1_f_0_5)">
+<ellipse cx="1867.83" cy="1143.34" rx="906.424" ry="542.042" fill="#1491FF"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_5" x="2.38419e-06" y="56.1183" width="4165.41" height="1468.43" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="56.3341" result="effect1_foregroundBlur_0_5"/>
+</filter>
+<filter id="filter1_f_0_5" x="360.113" y="0" width="3015.44" height="2286.68" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="300.648" result="effect1_foregroundBlur_0_5"/>
+</filter>
+<linearGradient id="paint0_linear_0_5" x1="2082.7" y1="586.623" x2="2082.7" y2="1411.88" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1491FF"/>
+<stop offset="1" stop-color="#FBF5F1"/>
+</linearGradient>
+</defs>
+</svg>
