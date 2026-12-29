@@ -1,3 +1,5 @@
+import { projectMeta } from '@/lib/project-meta';
+
 export const homeBody = String.raw`<section class="hero" id="hero">
         <div class="container hero-inner">
           <div class="hero-h1-group">
@@ -55,7 +57,7 @@ export const intro = String.raw`<h2 data-analytics-form-view="consultation">우�
  <div class="nextstep"><b>신청 후 영업일 기준 1일 안에</b> 담당자가 연락드려 30분 무료 상담 일정을 조율합니다.</div>
  <fieldset class="goals"><legend>무엇이 궁금하신가요? <span>(선택)</span></legend><div><label><input type="checkbox" name="purpose" value="개발 비용·기간"><span>개발 비용·기간</span></label><label><input type="checkbox" name="purpose" value="개발 가능 여부"><span>개발 가능 여부</span></label><label><input type="checkbox" name="purpose" value="기존 시스템 개선"><span>기존 시스템 개선</span></label><label><input type="checkbox" name="purpose" value="아직 검토 중"><span>아직 검토 중</span></label></div></fieldset>
             `;
-export const briefs: Record<string, string> = {
+const descriptions: Record<string, string> = {
   ajou: '<small>아주대학교의료원</small><h3>교직원 모바일 그룹웨어</h3><p>메일과 전자결재, 근무·인사 업무를 하나의 앱에 통합했습니다.</p><span>프로젝트 보기 →</span>',
   koreamedix:
     '<small>한국메딕스</small><h3>의약품 유통 ERP 및 협력사 포털</h3><p>매출 관리부터 수수료 정산, 제약사 청구까지 하나의 시스템으로 통합했습니다.</p><span>프로젝트 보기 →</span>',
@@ -71,3 +73,12 @@ export const briefs: Record<string, string> = {
   higher:
     '<small>HIGHER</small><h3>의료기기 기업 소개 웹사이트</h3><p>미용 의료기기와 바이오 기술 사업을 소개하는 랜딩 페이지를 제작했습니다.</p><span>프로젝트 보기 →</span>',
 };
+
+export const briefs: Record<string, string> = Object.fromEntries(
+  Object.entries(descriptions).map(([slug, copy]) => {
+    const [tags, months, budget] = projectMeta[slug];
+    const badges = `<ul class="case-tags" aria-label="사업 영역과 분야">${tags.map(tag => `<li>${tag}</li>`).join('')}</ul>`;
+    const facts = `<dl class="case-cost"><div><dt>제작 기간</dt><dd>${months}개월</dd></div><div><dt>금액대</dt><dd>${budget}</dd></div></dl>`;
+    return [slug, copy.replace('</small>', '</small>' + badges).replace('</p>', '</p>' + facts)];
+  })
+);
