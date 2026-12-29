@@ -1,3 +1,4 @@
+import { projectTerms } from '@/lib/project-meta';
 import Image from 'next/image';
 import type { Project } from '@/lib/content-types';
 import { titleText } from '@/lib/title-text';
@@ -61,8 +62,8 @@ export default function AjouDetail({ project, nextProject }: { project: Project;
       <div className={styles.body} data-analytics-content-body={project._id}>
         <ProjectFacts fields={[
           ['프로젝트명', project.caseStudyCopy?.projectName || ajouCaseStudy.projectName],
-          ['제작 기간', project.period || ajouCaseStudy.period],
-          ['제작 범위', project.scope || ajouCaseStudy.scope],
+          ...projectTerms(project.slug, project.period || ajouCaseStudy.period),
+          ['프로젝트 범위', '기획, 디자인, 프론트엔드 개발, 테스트'],
           ['클라이언트', project.client || ajouCaseStudy.client],
         ]} />
 

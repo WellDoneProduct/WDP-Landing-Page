@@ -1,3 +1,4 @@
+import { projectTerms } from '@/lib/project-meta';
 import type { Project } from '@/lib/content-types';
 import { higherCaseStudy as study } from '@/lib/higher-case-study';
 import { portfolioCopy } from '@/lib/portfolio-case-copy';
@@ -69,8 +70,8 @@ export default function HigherDetail({ project, nextProject }: { project: Projec
       <div className={styles.body} data-analytics-content-body={project._id}>
         <ProjectFacts fields={[
           ['프로젝트명', projectName],
-          ['제작 기간', project.period || study.period],
-          ['제작 범위', project.scope || study.scope],
+          ...projectTerms(project.slug, project.period || study.period),
+          ['프로젝트 범위', '기획, 디자인, 프론트엔드 개발, 테스트'],
           ['클라이언트', project.client || study.client],
         ]} />
 
