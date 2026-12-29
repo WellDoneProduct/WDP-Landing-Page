@@ -26,7 +26,9 @@ export const GET = async () => {
     .replace(
       /<section class="hero"[\s\S]*?(?=<div class="form-group">)/,
       () =>
-        homeBody +
+        homeBody.replace('<section class="section native-cases"', match =>
+          fs.readFileSync(path.join(process.cwd(), 'public/webapp-layers.html'), 'utf8') + match
+        ) +
         source.slice(
           source.indexOf('<section class="section cta-section"'),
           source.indexOf('<h2 data-analytics-form-view'),
@@ -69,7 +71,7 @@ export const GET = async () => {
     .replace('<!-- HOME_NEWSLETTER -->', homeNewsletter)
     .replace(
       '</head>',
-      `<link rel="stylesheet" href="/home-newsletter.css" /><link rel="canonical" href="${SITE_URL}/" /><meta name="robots" content="${isIndexable ? 'index,follow' : 'noindex,nofollow'}" /><script type="application/ld+json">${jsonLd(organization)}</script></head>`,
+      `<link rel="stylesheet" href="/home-newsletter.css" /><link rel="stylesheet" href="/project-team.css" /><link rel="canonical" href="${SITE_URL}/" /><meta name="robots" content="${isIndexable ? 'index,follow' : 'noindex,nofollow'}" /><script type="application/ld+json">${jsonLd(organization)}</script></head>`,
     );
 
   const order = Object.keys(briefs);

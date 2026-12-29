@@ -1,0 +1,85 @@
+#team {
+  scroll-margin-top: 64px;
+  word-break: keep-all;
+}
+#team .wa-in {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+#team h2 {
+  letter-spacing: -0.05em;
+  font-weight: 700;
+}
+#team dl {
+  margin: 0;
+}
+#team dl > div {
+  border-top: 1px solid #ffffff2e;
+}
+#team dt {
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0;
+}
+#team dd {
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 8px 0 0;
+}
+@media (max-width: 768px) {
+  #team dd {
+    font-size: 15px;
+  }
+}
+#team {
+  background: #0c111c;
+  color: white;
+  padding: 0 0 clamp(70px, 8vw, 124px);
+}
+#team .wa-in {
+  padding-top: clamp(50px, 6vw, 96px);
+  border-top: 1px solid #ffffff32;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 6%;
+}
+#team h2 {
+  font-size: clamp(26px, 2.7vw, 40px);
+  margin: 0;
+  line-height: 1.4;
+}
+#team dl div {
+  border-color: #ffffff2e;
+  padding: 22px 0;
+}
+#team dl div:first-child {
+  border: 0;
+  padding-top: 0;
+}
+#team dl div:last-child {
+  padding-bottom: 0;
+}
+#team dt {
+  color: #a8c2ff;
+  font-size: 20px;
+}
+#team dd {
+  color: #e0e6f3;
+  text-wrap: pretty;
+}
+@media (max-width: 850px) {
+  #team .wa-in {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  #team h2 {
+    font-size: clamp(21px, 6.65vw, 32px);
+  }
+  #team dt {
+    font-size: 18px;
+  }
+  #team dl div {
+    padding: 18px 0;
+  }
+}
