@@ -114,7 +114,15 @@
       form.querySelectorAll('.goals input[name="purpose"]:checked'),
       el => el.value,
     );
-    const project = value('project');
+    const type = form.querySelector('input[name="projectType"]:checked')?.value;
+    const selected = Array.from(form.elements)
+      .filter(el => el.name === 'features' && el.checked)
+      .map(el => el.value);
+    const project = [
+      type && '[프로젝트 유형] ' + type,
+      selected.length > 0 && '[관심 기능] ' + selected.join(', '),
+      value('project'),
+    ].filter(Boolean).join('\n');
     const description = purposes.length
       ? ['[상담 관심사] ' + purposes.join(', '), project].filter(Boolean).join('\n')
       : project;
