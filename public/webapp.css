@@ -549,57 +549,6 @@
   margin: 8px 0 0;
   line-height: 1.65;
 }
-#team {
-  background: #0c111c;
-  color: white;
-  padding: 0 0 clamp(70px, 8vw, 124px);
-}
-#team .wa-in {
-  padding-top: clamp(50px, 6vw, 96px);
-  border-top: 1px solid #ffffff32;
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 6%;
-}
-#team h2 {
-  font-size: clamp(26px, 2.7vw, 40px);
-  margin: 0;
-  line-height: 1.4;
-}
-#team dl div {
-  border-color: #ffffff2e;
-  padding: 22px 0;
-}
-#team dl div:first-child {
-  border: 0;
-  padding-top: 0;
-}
-#team dl div:last-child {
-  padding-bottom: 0;
-}
-#team dt {
-  color: #a8c2ff;
-  font-size: 20px;
-}
-#team dd {
-  color: #e0e6f3;
-  text-wrap: pretty;
-}
-@media (max-width: 850px) {
-  #team .wa-in {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  #team h2 {
-    font-size: clamp(21px, 6.65vw, 32px);
-  }
-  #team dt {
-    font-size: 18px;
-  }
-  #team dl div {
-    padding: 18px 0;
-  }
-}
 @media (max-width: 768px) {
   #services.wa .wa-grid h3 {
     font-size: clamp(15px, 4.3vw, 19px);
@@ -1468,7 +1417,7 @@ body:has(#process .gcard:hover) .wdp-cursor.is-hot .wdp-cursor-scale {
   width: 26%;
 }
 .deskshell {
-  font-size: 2.25cqw;
+  font-size: 1.97cqw;
 }
 .bookrow span:nth-child(4),
 .deskhead span {
@@ -1480,13 +1429,13 @@ body:has(#process .gcard:hover) .wdp-cursor.is-hot .wdp-cursor-scale {
 }
 .bookrow.thead {
   height: 5.5cqw;
-  font-size: 2.1cqw;
+  font-size: 1.85cqw;
 }
 .bookrow i {
-  font-size: 2cqw;
+  font-size: 1.77cqw;
 }
 .railnav {
-  font-size: 1.7cqw;
+  font-size: 1.57cqw;
 }
 #capability .bookdemo button:not(:disabled) {
   cursor: pointer !important;
@@ -1511,7 +1460,7 @@ body:has(#process .gcard:hover) .wdp-cursor.is-hot .wdp-cursor-scale {
   }
   .deskshell {
     grid-template-columns: 24% 1fr;
-    font-size: 3.6cqw;
+    font-size: 3.29cqw;
   }
   .railnav > * {
     visibility: hidden;
@@ -1532,16 +1481,16 @@ body:has(#process .gcard:hover) .wdp-cursor.is-hot .wdp-cursor-scale {
   }
   .bookrow.thead {
     height: 9cqw;
-    font-size: 3.25cqw;
+    font-size: 3cqw;
   }
   .bookrow i {
-    font-size: 3.2cqw;
+    font-size: 2.95cqw;
   }
   .deskhead strong {
-    font-size: 5cqw;
+    font-size: 4.5cqw;
   }
   .day {
-    font-size: 3.6cqw;
+    font-size: 3.29cqw;
     margin: 3cqw 0;
   }
   .browserbar {
@@ -1830,4 +1779,8 @@ body:has(#process .gcard:hover) .wdp-cursor.is-hot .wdp-cursor-scale {
 /* Keep the animated hero gradient inside its own section. */
 .ai-native-page #hero.hero {
   overflow: clip;
+}
+
+#capability #demoNote:empty {
+  margin: 0;
 }
