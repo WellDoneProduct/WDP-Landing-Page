@@ -1,3 +1,6 @@
+import { homeBody, intro, brand, briefs } from './home-content';
+import { styles } from './home-style';
+import { actions } from './home-actions';
 import fs from 'node:fs';
 import path from 'node:path';
 import { getProjects } from '@/lib/content';
@@ -16,29 +19,93 @@ export const GET = async () => {
   );
   const html = source
     // Discover the above-the-fold CSS background before styles finish loading.
-    .replace('<head>', '<head><link rel="preload" as="image" href="/Gradient.svg" fetchpriority="high" />')
-    .replace('필요한 시스템을 만들고,', 'AI-NATIVE 외주개발사')
-    .replace('기존 업무를 AI로 개선합니다', '웰던프로덕트')
-    .replace('웹·앱 개발부터 업무 자동화, 시스템 현대화와 전사 AI 환경까지.<br /> 기획·디자인·개발·운영 이관을 함께합니다.',
-      '기획부터 디자인, 개발, 테스트까지 AI와 함께 처음부터 다르게 일합니다')
-    .replace('<a href="#cases" class="btn-hero btn-hero-outline">프로젝트 사례 보기</a>',
-      `<a href="/pdf/Company.pdf" download="[웰던프로덕트] 회사소개서.pdf" data-download-pdf class="btn-hero btn-hero-outline">
-        회사소개서 받기
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>`)
-    .replace('>무료 상담 신청</a', '>30분 무료 상담받기</a')
+    .replace(
+      '<head>',
+      '<head><link rel="preload" as="image" href="/Gradient.svg" fetchpriority="high" />',
+    )
+    .replace(
+      /<section class="hero"[\s\S]*?(?=<div class="form-group">)/,
+      () =>
+        homeBody +
+        source.slice(
+          source.indexOf('<section class="section cta-section"'),
+          source.indexOf('<h2 data-analytics-form-view'),
+        ) +
+        intro,
+    )
+    .replace('>상담받기</a>', '>무료 상담 신청</a>')
+    .replace('id="agree" required checked', 'id="agree" required')
+    .replace(
+      '문의 사업영역, 프로젝트 설명',
+      '문의 사업영역, 상담 관심사, 프로젝트 설명',
+    )
+    .replace(
+      '어떤 프로젝트를 고민 중이신지 간략히 적어주세요.',
+      '예) 고객이 직접 예약하고 직원이 일정을 관리하는 앱을 만들고 싶습니다.',
+    )
+    .replace(
+      /(<div class="form-row">\s*<div class="form-group">\s*<label class="form-label" for="duration"[\s\S]*?)(?=<div class="consent-row">)/,
+      '<details class="more"><summary>희망 기간·견적 입력하기 (선택)</summary>$1</details>',
+    )
+    .replace('상담 신청하기', '30분 무료 상담 신청하기')
+    .replace('영업일 1일 내 담당자가 연락드립니다.', '')
+    .replace(
+      '<div class="footer-band">',
+      () => brand + '<div class="footer-band">',
+    )
+    .replace(
+      '</main>',
+      '</main><a class="dock" href="#cta">개발 범위·비용 상담받기　→</a>',
+    )
+    .replace('</body>', () => `<script>${actions}</script></body>`)
+    .replace('</head>', () => `<style>${styles}</style></head>`)
     .replaceAll('href="/#cta"', 'href="#cta"')
-    .replace('<!-- HOME_SPLASH -->', `<div class="splash" id="splash" aria-hidden="true"><div id="splashLogo" class="splash-logo"></div></div>
-      <script src="/splash-motion.js" defer></script>`)
-    .replace('</head>', `<script>try{if(location.hash==="#cta"||sessionStorage.getItem("wdp:splash:seen")==="1")document.documentElement.classList.add("splash-seen")}catch{}</script>
-      <style>.splash-seen .splash{display:none!important}</style><noscript><style>.splash{display:none}</style></noscript></head>`)
+    .replace(
+      '<!-- HOME_SPLASH -->',
+      `<div class="splash" id="splash" aria-hidden="true"><div id="splashLogo" class="splash-logo"></div></div>
+      <script src="/splash-motion.js" defer></script>`,
+    )
+    .replace(
+      '</head>',
+      `<script>try{if(location.hash==="#cta"||sessionStorage.getItem("wdp:splash:seen")==="1")document.documentElement.classList.add("splash-seen")}catch{}</script>
+      <style>.splash-seen .splash{display:none!important}</style><noscript><style>.splash{display:none}</style></noscript></head>`,
+    )
     .replace('<!-- HOME_NEWSLETTER -->', homeNewsletter)
-    .replace('</head>', `<link rel="stylesheet" href="/home-newsletter.css" /><link rel="canonical" href="${SITE_URL}/" /><meta name="robots" content="${isIndexable ? 'index,follow' : 'noindex,nofollow'}" /><script type="application/ld+json">${jsonLd(organization)}</script></head>`);
+    .replace(
+      '</head>',
+      `<link rel="stylesheet" href="/home-newsletter.css" /><link rel="canonical" href="${SITE_URL}/" /><meta name="robots" content="${isIndexable ? 'index,follow' : 'noindex,nofollow'}" /><script type="application/ld+json">${jsonLd(organization)}</script></head>`,
+    );
 
-  return new NextResponse(html.replace('<!-- HOME_PROJECT_CARDS -->', homeProjectCards(await getProjects())), {
-    headers: {
-      'content-type': 'text/html; charset=utf-8',
-      'cache-control': 'public, max-age=0, s-maxage=300, must-revalidate',
+  const order = Object.keys(briefs);
+  const rank = (slug: string) =>
+    order.includes(slug) ? order.indexOf(slug) : order.length;
+  const projects = [...(await getProjects())].sort(
+    (a, b) => rank(a.slug) - rank(b.slug),
+  );
+  const cards = projects
+    .map((project) => {
+      const card = homeProjectCards([project]);
+      if (!Object.hasOwn(briefs, project.slug)) return card;
+      const brief =
+        project.status === 'public'
+          ? briefs[project.slug]
+          : briefs[project.slug].replace(
+              '프로젝트 보기 →',
+              '상세 내용 준비 중',
+            );
+      return card.replace(
+        /<div class="project-overlay">[\s\S]*?<\/span><\/div>/,
+        () => `<div class="brief">${brief}</div>`,
+      );
+    })
+    .join('');
+  return new NextResponse(
+    html.replace('<!-- HOME_PROJECT_CARDS -->', () => cards),
+    {
+      headers: {
+        'content-type': 'text/html; charset=utf-8',
+        'cache-control': 'public, max-age=0, s-maxage=300, must-revalidate',
+      },
     },
-  });
+  );
 };
