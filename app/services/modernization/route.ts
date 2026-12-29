@@ -22,6 +22,6 @@ export async function GET() {
     .replace(section('services'), '')
     .replace(section('cases'), '')
     .replace(section('welldone'), read('modernization-content.html'))
-    .replace('</head>', `<link rel="stylesheet" href="/webapp.css"><link rel="stylesheet" href="/modernization.css"><link rel="canonical" href="${SITE_URL}/services/modernization"><meta name="robots" content="${isIndexable ? 'index,follow' : 'noindex,nofollow'}"></head>`);
+    .replace('</head>', `<link rel="stylesheet" href="/service-sections.css"><link rel="stylesheet" href="/modernization.css"><link rel="canonical" href="${SITE_URL}/services/modernization"><meta name="robots" content="${isIndexable ? 'index,follow' : 'noindex,nofollow'}"></head>`);
   return new NextResponse(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, s-maxage=300, must-revalidate' } });
 }
