@@ -1826,3 +1826,8 @@ body:has(#process .gcard:hover) .wdp-cursor.is-hot .wdp-cursor-scale {
     grid-template-columns: 1fr;
   }
 }
+
+/* Keep the animated hero gradient inside its own section. */
+.ai-native-page #hero.hero {
+  overflow: clip;
+}
