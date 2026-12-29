@@ -1,3 +1,4 @@
+import { projectTerms } from '@/lib/project-meta';
 import Image from 'next/image';
 import type { Project } from '@/lib/content-types';
 import { titleText } from '@/lib/title-text';
@@ -33,7 +34,7 @@ export default function YoumesDetail({ project, nextProject }: { project: Projec
   const description = project.description || youmesCaseStudy.description;
   const details = [
     ['프로젝트명', project.caseStudyCopy?.projectName || titleText(project.title)],
-    ['제작 기간', project.period || youmesCaseStudy.period],
+    ...projectTerms(project.slug, project.period || youmesCaseStudy.period),
     ['제작 범위', project.scope || youmesCaseStudy.scope],
     ['클라이언트', project.client || youmesCaseStudy.client],
   ] as const;

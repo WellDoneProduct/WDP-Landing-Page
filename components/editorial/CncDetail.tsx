@@ -1,3 +1,4 @@
+import { projectTerms } from '@/lib/project-meta';
 import type { Project } from '@/lib/content-types';
 import { titleText } from '@/lib/title-text';
 import { cncCaseStudy } from '@/lib/cnc-case-study';
@@ -60,7 +61,7 @@ export default function CncDetail({ project, nextProject }: { project: Project; 
       <div className={styles.body} data-analytics-content-body={project._id}>
         <ProjectFacts fields={[
           ['프로젝트명', project.caseStudyCopy?.projectName || study.projectName],
-          ['제작 기간', project.period || study.period],
+          ...projectTerms(project.slug, project.period || study.period),
           ['제작 범위', project.scope || study.scope],
           ['클라이언트', project.client || study.client],
         ]} />

@@ -1,3 +1,4 @@
+import { projectTerms } from '@/lib/project-meta';
 import Image from 'next/image';
 import type { Project } from '@/lib/content-types';
 import { titleText } from '@/lib/title-text';
@@ -65,7 +66,7 @@ export default function YonseiDetail({ project, nextProject }: { project: Projec
       <div className={styles.body} data-analytics-content-body={project._id}>
         <ProjectFacts fields={[
           ['프로젝트명', project.caseStudyCopy?.projectName || yonseiCaseStudy.projectName],
-          ['제작 기간', project.period || yonseiCaseStudy.period],
+          ...projectTerms(project.slug, project.period || yonseiCaseStudy.period),
           ['제작 범위', project.scope || yonseiCaseStudy.scope],
           ['클라이언트', project.client || yonseiCaseStudy.client],
         ]} />
