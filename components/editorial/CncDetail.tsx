@@ -62,7 +62,7 @@ export default function CncDetail({ project, nextProject }: { project: Project; 
         <ProjectFacts fields={[
           ['프로젝트명', project.caseStudyCopy?.projectName || study.projectName],
           ...projectTerms(project.slug, project.period || study.period),
-          ['제작 범위', project.scope || study.scope],
+          ['프로젝트 범위', '기획, 디자인, 프론트엔드 개발, 백엔드 개발, 테스트'],
           ['클라이언트', project.client || study.client],
         ]} />
 

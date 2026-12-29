@@ -35,7 +35,7 @@ export default function YoumesDetail({ project, nextProject }: { project: Projec
   const details = [
     ['프로젝트명', project.caseStudyCopy?.projectName || titleText(project.title)],
     ...projectTerms(project.slug, project.period || youmesCaseStudy.period),
-    ['제작 범위', project.scope || youmesCaseStudy.scope],
+    ['프로젝트 범위', '기획, 디자인, 프론트엔드 개발, 백엔드 개발, 테스트'],
     ['클라이언트', project.client || youmesCaseStudy.client],
   ] as const;
   return (
