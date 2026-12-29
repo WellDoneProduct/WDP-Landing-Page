@@ -3,7 +3,7 @@ import { projectMeta } from '@/lib/project-meta';
 export const homeBody = String.raw`<section class="hero" id="hero">
         <div class="container hero-inner">
           <div class="hero-h1-group">
-            <h1 class="display-sm hero-h1">
+            <h1 class="display-sm hero-h1 hero-home">
               <span class="hero-h1-cat">AI-NATIVE 외주개발사</span><br />
               <span class="hero-h1-brand">웰던프로덕트</span>
             </h1>
