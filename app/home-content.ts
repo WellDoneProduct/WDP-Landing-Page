@@ -78,7 +78,7 @@ export const briefs: Record<string, string> = Object.fromEntries(
   Object.entries(descriptions).map(([slug, copy]) => {
     const [tags, months, budget] = projectMeta[slug];
     const badges = `<ul class="case-tags" aria-label="사업 영역과 분야">${tags.map(tag => `<li>${tag}</li>`).join('')}</ul>`;
-    const facts = `<dl class="case-cost"><div><dt>제작 기간</dt><dd>${months}개월</dd></div><div><dt>금액대</dt><dd>${budget}</dd></div></dl>`;
+    const facts = `<dl class="case-cost"><div><dt>프로젝트 기간</dt><dd>${months}개월</dd></div><div><dt>금액대</dt><dd>${budget}</dd></div></dl>`;
     return [slug, copy.replace('</small>', '</small>' + badges).replace('</p>', '</p>' + facts)];
   })
 );
