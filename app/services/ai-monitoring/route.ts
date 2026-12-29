@@ -19,7 +19,7 @@ export function GET() {
     .replace(section('assure'), read('monitor-use.html'))
     .replace(section('services'), read('monitor-connect.html'))
     .replace(section('cases'), `<div class="native-content">${read('monitor-casea.html')}${read('monitor-rollout.html')}</div>`)
-    .replace('</head>', `<link rel="stylesheet" href="/webapp.css"><link rel="stylesheet" href="/monitor.css"><link rel="canonical" href="${SITE_URL}/services/ai-monitoring"><meta name="robots" content="${isIndexable ? 'index,follow' : 'noindex,nofollow'}"></head>`);
+    .replace('</head>', `<link rel="stylesheet" href="/service-sections.css"><link rel="stylesheet" href="/monitor.css"><link rel="canonical" href="${SITE_URL}/services/ai-monitoring"><meta name="robots" content="${isIndexable ? 'index,follow' : 'noindex,nofollow'}"></head>`);
   html = html.replace('</head>', '<link rel="stylesheet" href="/monitor-dashboard.css"></head>')
     .replace('</body>', '<script src="/monitor-dashboard.js"></script></body>');
   return new NextResponse(html, {headers:{'content-type':'text/html; charset=utf-8'}});
