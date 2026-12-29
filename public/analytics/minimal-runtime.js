@@ -160,6 +160,28 @@ export function installMinimalAnalytics({ brand, pages, prepare, fetchCatalog = 
         form_id: values.form_id, cta_location: values.cta_location, error_code: values.error_code,
       }) ?? false;
     },
+    // The Sheets writer accepts only its existing v3 fields. Use a tagged
+    // last_blog path for the editorial context of the CTA, never a raw URL.
+    salesContext() {
+      try {
+        if (!readyToSend() || !core || !page() || brand !== 'welldoneproduct') return null;
+        const visit = storedVisit(sessionStorage, brand);
+        if (!visit || visit.gaId !== lockId) return null;
+        const { st_source, st_medium } = visit.attr;
+        const values = marketingValues(site, catalog);
+        if (!values.st_source.includes(st_source) || !values.st_medium.includes(st_medium)) return null;
+        const blog = path => typeof path === 'string' && /^\/blog\/[a-zA-Z0-9_.-]{1,80}$/.test(path) &&
+          catalog[path]?.type === 'blog_detail' ? path : null;
+        const first = blog(visit.firstBlog);
+        const last = blog(visit.lastBlog);
+        const qa = !!visit.readQA || visit.salesQA === true;
+        return {
+          brand, form_id: site.formId, st_source, st_medium,
+          origin_content_id: first, origin_cta_location: last && 'last_blog:' + last,
+          is_test: qa, qa_run_id: qa ? 'qa_wdp_20261208_final' : null,
+        };
+      } catch { return null; }
+    },
     beginConsultation() {
       if (!readyToSend() || !core || !page()) return undefined;
       const startedEpoch = epoch;
@@ -185,6 +207,20 @@ export function installMinimalAnalytics({ brand, pages, prepare, fetchCatalog = 
     if (!current) return;
     prepare(current);
     analytics.track('page_view');
+    // Remember actual article visits, including A → B → A despite event deduplication.
+    // These fields expire with the existing visit and are never forwarded to vendors.
+    try {
+      const visit = storedVisit(sessionStorage, brand);
+      const qa = new URL(location.href).searchParams.get('qa_run_id') === 'wdp_20261208_final';
+      if (visit && (qa || current.type === 'blog_detail')) {
+        if (qa) visit.salesQA = true;
+        if (current.type === 'blog_detail') {
+          visit.firstBlog ||= current.path;
+          visit.lastBlog = current.path;
+        }
+        sessionStorage.setItem(visitKey(brand), JSON.stringify(visit));
+      }
+    } catch { /* Storage restrictions must not block the form. */ }
     if (current.contentId) analytics.track('content_view');
     cleanup = bindAnalyticsDom(analytics);
   }
