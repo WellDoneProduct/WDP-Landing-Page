@@ -1,28 +1,161 @@
-import { serviceHead } from '@/lib/service-head';
-import fs from 'node:fs';
-import path from 'node:path';
-import { NextResponse } from 'next/server';
-import { getProjects } from '@/lib/content';
-import { homeProjectCards } from '@/lib/home-project-cards';
-import { isIndexable, SITE_URL } from '@/lib/seo';
-export const dynamic = 'force-static';
+import { homeBody, intro, brand, briefs } from "../../home-content";
+import { styles } from "../../home-style";
+import { actions } from "../../home-actions";
+import fs from "node:fs";
+import path from "node:path";
+import { getProjects } from "@/lib/content";
+import { homeNewsletter } from "@/lib/home-newsletter";
+import { homeProjectCards } from "@/lib/home-project-cards";
+import { NextResponse } from "next/server";
+import { isIndexable, SITE_URL } from "@/lib/seo";
+
+export const dynamic = "force-static";
 export const revalidate = 300;
-const read = (file: string) => fs.readFileSync(path.join(process.cwd(), 'public', file), 'utf8');
-export async function GET() {
-  // Compose from the current home so shared sections, motion and form stay identical.
-  let html = read('ai-native.html');
-  const section = (id: string) => new RegExp(`<section\\b[^>]*id="${id}"[\\s\\S]*?</section>`);
-  html = html.replace('ai-native-page', 'ai-native-page webapp-page')
-    .replace(/<head>[\s\S]*?<\/head>/, head => serviceHead(head, 'web-app'))
-    .replace('필요한 시스템을 만들고,', '새로운 서비스도, 기존 서비스 리뉴얼도,')
-    .replace('기존 업무를 AI로 개선합니다', 'AI로 개발 부담을 줄입니다')
-    .replace('웹·앱 개발부터 업무 자동화, 시스템 현대화와 전사 AI 환경까지.<br /> 기획·디자인·개발·운영 이관을 함께합니다.', '기획·디자인·개발·테스트의 반복 작업은 AI로 줄이고,<br /> 전문가는 핵심 기능부터 시스템 연계·운영 전환까지 검토합니다.')
-    .replace(section('welldone'), read('webapp-scope.html'))
-    .replace(section('services'), read('webapp-layers.html'))
-    .replace('<section class="section cta-section', `<div class="native-content">${read('webapp-band.html')}${read('webapp-faq.html')}</div><section class="section cta-section`)
-    .replace('</head>', `<link rel="stylesheet" href="/webapp.css"><link rel="canonical" href="${SITE_URL}/services/web-app"><meta name="robots" content="${isIndexable ? 'index,follow' : 'noindex,nofollow'}"></head>`);
-  const projects = await getProjects();
-  const selected = ['YOUMES', '아주대학교의료원', '한국메딕스'].flatMap(title => projects.filter(p => p.title === title));
-  html = html.replace('<!-- HOME_PROJECT_CARDS -->', homeProjectCards(selected));
-  return new NextResponse(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, s-maxage=300, must-revalidate' } });
+
+import { serviceHead } from "@/lib/service-head";
+
+const read = (name: string) =>
+  fs.readFileSync(path.join(process.cwd(), "public", name), "utf8");
+function shared(id: string) {
+  const position = homeBody.indexOf('id="' + id + '"');
+  if (position < 0) throw new Error("Missing shared section " + id);
+  return homeBody.slice(
+    homeBody.lastIndexOf("<section", position),
+    homeBody.indexOf("</section>", position) + 10,
+  );
 }
+const hero = String.raw`<section class="hero" id="hero">
+        <div class="container hero-inner">
+          <div class="hero-h1-group">
+            <p class="webLabel">웹·앱 서비스 개발</p>
+<h1 class="display-sm hero-h1"><span class="hero-h1-brand">신규 개발도, 리뉴얼도</span> <br><span class="hero-h1-cat">AI로 기간과 비용을 줄이세요.</span></h1>
+<p class="hero-tagline">AI로 반복 작업을 줄이고,<br> 전담팀이 서비스 기획부터 출시까지 함께합니다.</p></div>
+          <div class="hero-ctas">
+            <span class="planet-light" aria-hidden="true"></span>
+            <a href="#cta" class="btn-hero btn-hero-primary">개발 범위·비용 상담받기</a><a href="#cases" class="btn-hero btn-hero-outline">개발 사례 보기　↓</a><span class="no-plan">기획서 없이도 무료로 상담받으실 수 있습니다.</span>
+          </div>
+        </div>
+      </section>`;
+const cases = String.raw`<section class="section native-cases" id="cases"><div class="container"><div class="section-head"><svg class="kick" id="k4" viewBox="-10 -4 257 73" aria-hidden="true"><g class="kp" style="transform:matrix(1,0,0,1,181.556,0.425)"><path d="M46.3 0L27.78 0L0 48.11M46.3 0L18.52 48.11M46.3 0L55.56 16.04L27.78 64.15M18.52 48.11L27.78 64.15M18.52 48.11L0 48.11M27.78 64.15L9.26 64.15L0 48.11" fill="none" stroke="#000" stroke-width="1"></path></g><g class="kp" style="transform:matrix(1,0,0,1,65.855,0.425)"><path d="M46.3 0L27.78 0L0 48.11M46.3 0L18.52 48.11M46.3 0L55.56 16.04L27.78 64.15M18.52 48.11L27.78 64.15M18.52 48.11L0 48.11M27.78 64.15L9.26 64.15L0 48.11" fill="none" stroke="#000" stroke-width="1"></path></g><g class="kp" style="transform:matrix(1,0,0,-1,0.3,64.575)"><path d="M46.3 0L27.78 0L0 48.11M46.3 0L18.52 48.11M46.3 0L55.56 16.04L27.78 64.15M18.52 48.11L27.78 64.15M18.52 48.11L0 48.11M27.78 64.15L9.26 64.15L0 48.11" fill="none" stroke="#000" stroke-width="1"></path></g><g class="kp" style="transform:matrix(1,0,0,-1,116,64.575)"><path d="M46.3 0L27.78 0L0 48.11M46.3 0L18.52 48.11M46.3 0L55.56 16.04L27.78 64.15M18.52 48.11L27.78 64.15M18.52 48.11L0 48.11M27.78 64.15L9.26 64.15L0 48.11" fill="none" stroke="#000" stroke-width="1"></path></g></svg><h2>웹·앱 개발 사례</h2><p class="lead">사용자 앱과 관리자 웹, 기업 간 거래 플랫폼까지<br> 실제 구현한 기능을 살펴보세요.</p></div><div class="portfolio-grid" id="worklist"><!-- HOME_PROJECT_CARDS --></div><button id="expandWork" hidden type="button" aria-controls="worklist" aria-expanded="false"></button></div></section>`;
+
+export const GET = async () => {
+  const source = fs.readFileSync(
+    path.join(process.cwd(), "public/ai-native.html"),
+    "utf-8",
+  );
+  const html = source
+    .replace(/<head>[\s\S]*?<\/head>/, (head) => serviceHead(head, "web-app"))
+    // Discover the above-the-fold CSS background before styles finish loading.
+    .replace(
+      "<head>",
+      '<head><link rel="preload" as="image" href="/Gradient.svg" fetchpriority="high" />',
+    )
+    .replace(
+      /<section class="hero"[\s\S]*?(?=<div class="form-group">)/,
+      () =>
+        hero +
+        '<div class="native-content">' +
+        shared("partners") +
+        "</div>" +
+        read("webapp-scope.html") +
+        '<div class="native-content">' +
+        shared("process") +
+        "</div>" +
+        read("webapp-layers.html") +
+        cases +
+        read("webapp-band.html") +
+        read("webapp-faq.html") +
+        source.slice(
+          source.indexOf('<section class="section cta-section"'),
+          source.indexOf("<h2 data-analytics-form-view"),
+        ) +
+        intro
+          .replace("우리 프로젝트,", "웹·앱 개발,")
+          .replace("먼저 개발할 기능과 범위", "첫 출시나 리뉴얼에 필요한 기능")
+          .replace(
+            "기존 시스템과의 연동 가능성",
+            "기존 시스템 연동과 데이터 이전 범위",
+          )
+          .replace(
+            "30분 무료 상담 일정을 조율합니다.",
+            '<span class="call-time">30분 무료 상담 일정을 조율합니다.</span>',
+          ),
+    )
+    .replace(
+      '<option value="web-app">웹앱 서비스 개발',
+      '<option value="web-app" selected>웹·앱 서비스 개발',
+    )
+    .replace(">상담받기</a>", ">무료 상담 신청</a>")
+    .replace('id="agree" required checked', 'id="agree" required')
+    .replace(
+      "문의 사업영역, 프로젝트 설명",
+      "문의 사업영역, 상담 관심사, 프로젝트 설명",
+    )
+    .replace(
+      "어떤 프로젝트를 고민 중이신지 간략히 적어주세요.",
+      "예) 고객이 직접 예약하고 직원이 일정을 관리하는 앱을 만들고 싶습니다.",
+    )
+    .replace("상담 신청하기", "30분 무료 상담 신청하기")
+    .replace("영업일 1일 내 담당자가 연락드립니다.", "")
+    .replace(
+      '<div class="footer-band">',
+      () => brand + '<div class="footer-band">',
+    )
+    .replace(
+      "</main>",
+      '</main><a class="dock" href="#cta">개발 범위·비용 상담받기　→</a>',
+    )
+    .replace(
+      "</body>",
+      () =>
+        `<script src="/webapp-booking.js" defer></script><script>${actions}</script></body>`,
+    )
+    .replace("</head>", () => `<style>${styles}</style></head>`)
+    .replaceAll('href="/#cta"', 'href="#cta"')
+    .replace(
+      "<!-- HOME_SPLASH -->",
+      `<div class="splash" id="splash" aria-hidden="true"><div id="splashLogo" class="splash-logo"></div></div>
+      <script src="/splash-motion.js" defer></script>`,
+    )
+    .replace(
+      "</head>",
+      `<script>try{if(location.hash==="#cta"||sessionStorage.getItem("wdp:splash:seen")==="1")document.documentElement.classList.add("splash-seen")}catch{}</script>
+      <style>.splash-seen .splash{display:none!important}</style><noscript><style>.splash{display:none}</style></noscript></head>`,
+    )
+    .replace("<!-- HOME_NEWSLETTER -->", homeNewsletter)
+    .replace(
+      "</head>",
+      `<link rel="stylesheet" href="/home-newsletter.css" /><link rel="stylesheet" href="/webapp.css" /><link rel="canonical" href="${SITE_URL}/services/web-app" /><meta name="robots" content="${isIndexable ? "index,follow" : "noindex,nofollow"}" /></head>`,
+    );
+
+  const allProjects = await getProjects();
+  const projects = ["ajou", "mediorder", "youmes", "yonsei"].flatMap((slug) =>
+    allProjects.filter((p) => p.slug === slug),
+  );
+  const cards = projects
+    .map((project) => {
+      const card = homeProjectCards([project]);
+      if (!Object.hasOwn(briefs, project.slug)) return card;
+      const brief =
+        project.status === "public"
+          ? briefs[project.slug]
+          : briefs[project.slug].replace(
+              "프로젝트 보기 →",
+              "상세 내용 준비 중",
+            );
+      return card.replace(
+        /<div class="project-overlay">[\s\S]*?<\/span><\/div>/,
+        () => `<div class="brief">${brief}</div>`,
+      );
+    })
+    .join("");
+  return new NextResponse(
+    html.replace("<!-- HOME_PROJECT_CARDS -->", () => cards),
+    {
+      headers: {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "public, max-age=0, s-maxage=300, must-revalidate",
+      },
+    },
+  );
+};
