@@ -32,13 +32,4 @@ addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue)
 const picks=[...document.querySelectorAll('.goals input')];
 picks.forEach((x,i)=>x.addEventListener('change',()=>{if(x.checked){if(i===3)picks.slice(0,3).forEach(y=>y.checked=false);else picks[3].checked=false}}));
 
- // The existing contact handler reads the description synchronously before awaiting the request.
- const form=document.getElementById('contactForm'), desc=form.querySelector('#project');
- form.addEventListener('submit',()=>{
-   const choices=picks.filter(el=>el.checked).map(el=>el.value);
-   if(!choices.length)return;
-   const original=desc.value;
-   desc.value='[상담 관심사] '+choices.join(', ')+'\n'+original;
-   queueMicrotask(()=>{desc.value=original});
- });
 })();`;

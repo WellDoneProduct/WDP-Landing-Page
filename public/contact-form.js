@@ -109,12 +109,21 @@
       return;
     }
 
+    // Read selections in the same handler that constructs the request.
+    const purposes = Array.from(
+      form.querySelectorAll('.goals input[name="purpose"]:checked'),
+      el => el.value,
+    );
+    const project = value('project');
+    const description = purposes.length
+      ? ['[상담 관심사] ' + purposes.join(', '), project].filter(Boolean).join('\n')
+      : project;
     const fields = {
       privacy: form.elements.namedItem('agree').checked,
       company: value('company'), name: value('name'), position: value('position'),
       email: value('email'), phone: value('phone').replace(/\D/g, ''),
       serviceArea: form.elements.namedItem('serviceArea')?.value || '',
-      description: value('project'), duration: value('duration'), budget: value('budget'),
+      description, duration: value('duration'), budget: value('budget'),
       marketing: form.elements.namedItem('marketing').checked,
     };
     const label = button.textContent;
