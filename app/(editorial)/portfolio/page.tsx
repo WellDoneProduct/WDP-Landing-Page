@@ -19,6 +19,7 @@ export default async function PortfolioPage() {
   );
   return (
     <>
+      <link rel="stylesheet" href="/portfolio-meta.css" />
       <SiteHeader theme="light" />
       <main>
         <div className="portfolio-page">
