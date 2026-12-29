@@ -67,7 +67,7 @@ export default function YonseiDetail({ project, nextProject }: { project: Projec
         <ProjectFacts fields={[
           ['프로젝트명', project.caseStudyCopy?.projectName || yonseiCaseStudy.projectName],
           ...projectTerms(project.slug, project.period || yonseiCaseStudy.period),
-          ['프로젝트 범위', '기획, 디자인, 프론트엔드 개발, 백엔드 개발, 테스트'],
+          ['프로젝트 범위', '기획, UI/UX 디자인, 프론트엔드·백엔드 개발, 테스트'],
           ['클라이언트', project.client || yonseiCaseStudy.client],
         ]} />
 
