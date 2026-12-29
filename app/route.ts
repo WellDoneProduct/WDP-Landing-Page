@@ -51,10 +51,6 @@ export const GET = async () => {
       '어떤 프로젝트를 고민 중이신지 간략히 적어주세요.',
       '예) 고객이 직접 예약하고 직원이 일정을 관리하는 앱을 만들고 싶습니다.',
     )
-    .replace(
-      /(<div class="form-row">\s*<div class="form-group">\s*<label class="form-label" for="duration"[\s\S]*?)(?=<div class="consent-row">)/,
-      '<details class="more"><summary>희망 기간·견적 입력하기 (선택)</summary>$1</details>',
-    )
     .replace('상담 신청하기', '30분 무료 상담 신청하기')
     .replace('영업일 1일 내 담당자가 연락드립니다.', '')
     .replace(
