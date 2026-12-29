@@ -1,0 +1,10 @@
+/* Shared across static landing pages and Next.js layouts, including page-specific styles. */
+:root {
+  --wdp-heading-weight: 600;
+}
+
+:where(h1, h2, h3, h4, h5, h6, [role="heading"], .h1, .h2, .h3,
+  .post-navigation-title, .md-guard-title, .footer-band-text, .footer-band-invite),
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) :where(span, strong, b, em, a) {
+  font-weight: var(--wdp-heading-weight) !important;
+}

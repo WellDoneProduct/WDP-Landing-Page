@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
   ],
   // Editorial routes reuse the home footer during runtime rendering and ISR.
   outputFileTracingIncludes: {
+    '/': ['./app/home.html'],
     '/*': ['./public/Architect.html', './public/ai-native.html', './public/webapp-*.html', './public/monitor-*.html', './public/enterprise-*.html', './public/modernization-*.html', './public/ax-automation-*.html'],
   },
   // Files in public/ default to `max-age=0, must-revalidate`, so the 2MB font was
