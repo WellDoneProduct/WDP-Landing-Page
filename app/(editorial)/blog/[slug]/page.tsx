@@ -74,5 +74,5 @@ export default async function BlogDetail({ params }: Props) {
       <PostRelated post={post} />
     </div>
     <PostNavigation previous={previous} next={next} />
-  </article><ContactSection /></main></>;
+  </article><ContactSection blog /></main></>;
 }

@@ -50,13 +50,15 @@ export const brand = String.raw`<div class="native-content"><section class="sec 
 </section></div>
 
     `;
-export const intro = String.raw`<h2 data-analytics-form-view="consultation">우리 프로젝트,<br>기간과 비용은 얼마나 들까요?</h2><p class="cta-sub">기획서 없이도 30분 무료 상담에서 함께 검토합니다.</p><ul class="benefits"><li>먼저 개발할 기능과 범위</li><li>기존 시스템과의 연동 가능성</li><li>예상 개발 기간과 비용</li></ul>
+const homeHeading = String.raw`<h2 data-analytics-form-view="consultation">우리 프로젝트,<br>기간과 비용은 얼마나 들까요?</h2><p class="cta-sub">기획서 없이도 30분 무료 상담에서 함께 검토합니다.</p><ul class="benefits"><li>먼저 개발할 기능과 범위</li><li>기존 시스템과의 연동 가능성</li><li>예상 개발 기간과 비용</li></ul>`;
+export const consultationStart = String.raw`
           </div>
 
           <form class="cta-form" id="contactForm" data-analytics-form="consultation" novalidate>
  <div class="nextstep"><b>신청 후 영업일 기준 1일 안에</b> 담당자가 연락드려 30분 무료 상담 일정을 조율합니다.</div>
  <fieldset class="goals"><legend>무엇이 궁금하신가요? <span>(선택)</span></legend><div><label><input type="checkbox" name="purpose" value="개발 비용·기간"><span>개발 비용·기간</span></label><label><input type="checkbox" name="purpose" value="개발 가능 여부"><span>개발 가능 여부</span></label><label><input type="checkbox" name="purpose" value="기존 시스템 개선"><span>기존 시스템 개선</span></label><label><input type="checkbox" name="purpose" value="아직 검토 중"><span>아직 검토 중</span></label></div></fieldset>
             `;
+export const intro = homeHeading + consultationStart;
 const descriptions: Record<string, string> = {
   ajou: '<small>아주대학교의료원</small><h3>교직원 모바일 그룹웨어</h3><p>메일과 전자결재, 근무·인사 업무를 하나의 앱에 통합했습니다.</p><span>프로젝트 보기 →</span>',
   koreamedix:

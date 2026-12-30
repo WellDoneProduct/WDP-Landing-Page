@@ -2,6 +2,15 @@
   const $ = (id) => document.getElementById(id),
     slots = [...document.querySelectorAll("[data-slot]")],
     action = $("reschedule");
+  const zoom = $("bookingZoom");
+  if (zoom) {
+    zoom.onclick = () => {
+      const expanded = zoom.getAttribute("aria-expanded") !== "true";
+      zoom.setAttribute("aria-expanded", String(expanded));
+      zoom.textContent = expanded ? "전체 화면으로 돌아가기" : "예약 앱 확대하기";
+      zoom.scrollIntoView({ block: "start" });
+    };
+  }
   let current = 14,
     choice = 16;
   const fmt = (t) => "오후 " + (t - 12) + "시";

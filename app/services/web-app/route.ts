@@ -108,7 +108,7 @@ export const GET = async () => {
     .replace(
       "</body>",
       () =>
-        `<script src="/webapp-booking.js" defer></script><script>${actions}</script></body>`,
+        `<script src="/webapp-booking.js?v=12" defer></script><script>${actions}</script></body>`,
     )
     .replace("</head>", () => `<style>${styles}</style></head>`)
     .replaceAll('href="/#cta"', 'href="#cta"')
@@ -125,7 +125,7 @@ export const GET = async () => {
     .replace("<!-- HOME_NEWSLETTER -->", homeNewsletter)
     .replace(
       "</head>",
-      `<link rel="stylesheet" href="/home-newsletter.css" /><link rel="stylesheet" href="/webapp.css" /><link rel="stylesheet" href="/project-team.css" /><link rel="stylesheet" href="/portfolio-meta.css" /><link rel="canonical" href="${SITE_URL}/services/web-app" /><meta name="robots" content="${isIndexable ? "index,follow" : "noindex,nofollow"}" /></head>`,
+      `<link rel="stylesheet" href="/home-newsletter.css" /><link rel="stylesheet" href="/webapp.css" /><link rel="stylesheet" href="/project-team.css" /><link rel="stylesheet" href="/reading.css" /><link rel="stylesheet" href="/portfolio-meta.css" /><link rel="canonical" href="${SITE_URL}/services/web-app" /><meta name="robots" content="${isIndexable ? "index,follow" : "noindex,nofollow"}" /></head>`,
     );
 
   const allProjects = await getProjects();
