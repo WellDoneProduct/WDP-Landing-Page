@@ -1,0 +1,33 @@
+#contactForm .form-label, #contactForm .form-field-error { font-size:14px; line-height:1.5; }
+#contactForm .form-label .optional, #contactForm .form-agree, #contactForm .form-agree-link,
+#contactForm .marketing-hint { font-size:13px; }
+#contactForm .form-label .optional { color:#abb8cb; }
+#contactForm .form-input { font-size:16px; line-height:1.5; min-height:48px; }
+#contactForm .form-field-error, #contactForm .is-error span { color:#ff9292; }
+#contactForm .consent-row .form-agree-link { min-height:36px; }
+@media(max-width:768px) {
+  #services.wa .wa-grid p { font-size:15px; line-height:1.55; }
+  #services.wa .wa-grid h3 { font-size:clamp(16px,4.7vw,18px); }
+  #scope .system-types span { font-size:14px; }
+  #review .btn-hero { font-size:16px; }
+  #contactForm .consent-row { gap:0 6px; }
+}
+
+#contactForm .consent-row { margin-block: 3px; }
+#contactForm .consent-row .form-agree { min-height: 36px; }
+@media (max-width:767px) {
+  body:has(.blog-contact #contactForm:focus-within) .wdp-top { visibility:hidden; pointer-events:none; }
+}
+
+#bookingZoom {display:none}
+@media(max-width:768px) {
+ #bookingZoom {display:flex; align-items:center; justify-content:center; margin:0 auto 18px; padding:0 16px; min-height:44px; color:#1845c8; background:white; border:1px solid #cbd7ef; border-radius:6px; font-family:inherit; font-size:15px; font-weight:600; scroll-margin-top:80px; cursor:pointer}
+ #bookingZoom[aria-expanded=true] + .bookdemo {padding:0}
+ #bookingZoom[aria-expanded=true] + .bookdemo .customer {position:relative; left:auto; width:min(100%,348px); margin:auto}
+ #bookingZoom[aria-expanded=true] + .bookdemo .console {display:none}
+ #bookingZoom[aria-expanded=true] + .bookdemo .handset {aspect-ratio:auto; padding-bottom:0}
+ #bookingZoom[aria-expanded=true] + .bookdemo .handset .showpic {height:48cqw}
+ #capability #bookingZoom[aria-expanded=true] + .bookdemo .handset .slots button,
+ #capability #bookingZoom[aria-expanded=true] + .bookdemo #reschedule {font-size:15px;min-height:44px}
+ #bookingZoom[aria-expanded=true] + .bookdemo .booking div {font-size:14px}
+}
