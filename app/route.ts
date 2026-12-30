@@ -71,7 +71,7 @@ export const GET = async () => {
     .replace('<!-- HOME_NEWSLETTER -->', homeNewsletter)
     .replace(
       '</head>',
-      `<link rel="stylesheet" href="/home-newsletter.css" /><link rel="stylesheet" href="/project-team.css" /><link rel="stylesheet" href="/portfolio-meta.css" /><link rel="canonical" href="${SITE_URL}/" /><meta name="robots" content="${isIndexable ? 'index,follow' : 'noindex,nofollow'}" /><script type="application/ld+json">${jsonLd(organization)}</script></head>`,
+      `<link rel="stylesheet" href="/home-newsletter.css" /><link rel="stylesheet" href="/project-team.css" /><link rel="stylesheet" href="/reading.css" /><link rel="stylesheet" href="/portfolio-meta.css" /><link rel="canonical" href="${SITE_URL}/" /><meta name="robots" content="${isIndexable ? 'index,follow' : 'noindex,nofollow'}" /><script type="application/ld+json">${jsonLd(organization)}</script></head>`,
     );
 
   const order = Object.keys(briefs);

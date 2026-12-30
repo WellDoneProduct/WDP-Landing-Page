@@ -399,3 +399,29 @@ wdp-service-select .opens-up { top: auto; bottom: calc(100% + 4px); }
 .service-select-panel [role="option"] { padding: 16px 18px; color: #7ca1ff; font-size: 14px; line-height: 1.5; cursor: pointer; }
 .service-select-panel [role="option"]:hover, .service-select-panel .active { background: rgb(255 255 255 / 8%); color: white; }
 .service-select-panel [aria-selected="true"]::after { content: '✓'; float: right; }
+
+/* Article detail only. Keep the form in the article's reading column. */
+.blog-contact #cta { padding-block: clamp(56px, 7vw, 96px); word-break: keep-all; }
+.blog-contact .cta-head { margin-bottom: 28px; }
+.blog-contact .cta-head h2 { font-size: clamp(24px, 6.6vw, 40px); letter-spacing: -.04em; }
+.blog-contact .cta-sub { font-size: 17px; line-height: 1.6; margin: 14px auto 0; }
+.blog-contact .nextstep { text-align: center; color: #cbd5e1; font-size: 15px; line-height: 1.6; margin-bottom: 28px; }
+.blog-contact .nextstep b { color: white; }
+.blog-contact .goals { padding: 0; margin: 0 0 24px; border: 0; min-width: 0; }
+.blog-contact .goals legend { font-size: 15px; color: white; margin-bottom: 10px; padding: 0; }
+.blog-contact .goals legend span { color: #b4bfd0; font-size: 13px; }
+.blog-contact .goals > div { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:8px; }
+.blog-contact .goals label { position:relative; cursor:pointer; }
+.blog-contact .goals input { position:absolute; opacity:0; width:1px; height:1px; }
+.blog-contact .goals label span { display:flex; align-items:center; justify-content:center; min-height:46px; border:1px solid #ffffff42; color:#e2eafb; font-size:15px; border-radius:6px; }
+.blog-contact .goals input:checked + span { background:#163c98; border-color:#89aeff; color:white; }
+.blog-contact .goals input:checked + span::before { content:'✓'; margin-right:4px; }
+.blog-contact .goals input:focus-visible + span { outline:2px solid white; }
+.blog-contact .form-input { scroll-margin-top: 96px; }
+@media(max-width: 680px) {
+  .blog-contact .form-row { grid-template-columns: 1fr; gap:0; }
+  .blog-contact .cta-head h2 { font-size:clamp(23px,6.6vw,30px); }
+  .blog-contact .cta-sub { font-size:15px; text-wrap:balance; }
+  .blog-contact .nextstep { font-size:14px; text-wrap:balance; }
+  .blog-contact .goals label span { font-size:14px; }
+}

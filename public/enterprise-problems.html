@@ -110,6 +110,289 @@
 </svg><h3>기존 시스템 개선·연동</h3><p>기존 시스템의 연동 가능성을 확인하고, 현재 기능을 유지하면서 필요한 기능을 추가합니다.</p><a href="#cta" data-kind="개선·연동">개선·연동 상담받기 →</a></article>
   </div>
 </section>
-<section class="wa" id="ai"><div class="wa-in"><h2>우리 회사 시스템에<br class="phone-break"> AI를 더해 보세요.</h2><p>새 시스템을 개발할 때 AI 기능을 함께 설계하거나, 지금 쓰는 시스템에 연결할 수 있습니다.</p>
-<div class="ais-layout"><div><div class="ais-menu" role="group" aria-label="AI 기능별 예시 선택"><button type="button" aria-pressed="true" aria-controls="ais-0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H11l-5 4v-4H3z M7 9h10 M7 13h6"/></svg>AI 챗봇</button><button type="button" aria-pressed="false" aria-controls="ais-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H4v18h16v-8 M10 14l1-4 8-8 3 3-8 8z M8 17h8"/></svg>AI 에이전트</button><button type="button" aria-pressed="false" aria-controls="ais-2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18 M8 17v-5 M13 17V6 M18 17V9"/></svg>AI 데이터 분석</button><button type="button" aria-pressed="false" aria-controls="ais-3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 20H4V3h12v6 M8 7h4 M8 11h2 M20 15a4 4 0 1 1-8 0a4 4 0 1 1 8 0 M19 18l3 3"/></svg>AI 문서 검색</button></div><p class="ais-note">기존 시스템은 API 제공 여부와 사용 기술, 데이터 접근 권한을 확인한 뒤 연동 범위를 정합니다.</p></div>
-<div class="ais-box"><div class="ais-header"><strong>AI 업무 예시</strong><span>가상 데이터</span></div><div id="ais-0" class="ais-panel" ><div class="ais-q">지난달 거래처별 매출을 알려줘.</div><div class="ais-result"><b>영업 관리 · 매출 전표</b><p>지난달 세 거래처의 매출은 총 8,000만 원입니다.</p><div class="ais-bars"><div><b>A사</b><i><u style="width:100%"></u></i><span>4,000만 원</span></div><div><b>B사</b><i><u style="width:65%"></u></i><span>2,600만 원</span></div><div><b>C사</b><i><u style="width:35%"></u></i><span>1,400만 원</span></div></div></div><label><input type="checkbox" data-ai="0">AI 챗봇 상담에 담기</label></div><div id="ais-1" class="ais-panel" hidden><div class="ais-q">지난달처럼 A사 발주서를 만들어 줘.</div><div class="ais-result"><b>구매 관리 · 직전 발주 내역</b><p>지난달 발주 내역으로 초안을 만들었습니다.</p><div class="ais-draft"><div>A사 · 포장 상자 <b>개당 2,000원</b></div><div><span>수량</span><button type="button" aria-label="수량 10개 줄이기" data-delta="-10">−</button><output id="ais-qty">100개</output><button type="button" aria-label="수량 10개 늘리기" data-delta="10">+</button></div><div>발주 금액 <strong id="ais-total">200,000원</strong></div></div><small>수량을 바꿔보세요. 실제 발주되지는 않습니다.</small></div><label><input type="checkbox" data-ai="1">AI 에이전트 상담에 담기</label></div><div id="ais-2" class="ais-panel" hidden><div class="ais-q">이번 분기 매출이 어디서 가장 많이 줄었어?</div><div class="ais-result"><b>매출 관리 · 분기별 판매 실적</b><p>전체 매출은 1,500만 원 줄었습니다. 감소 폭이 가장 큰 채널은 대리점입니다.</p><table><tr><th>채널</th><th>지난 분기</th><th>이번 분기</th><th>증감</th></tr><tr><td>대리점</td><td>9,000</td><td>7,000</td><td>−2,000</td></tr><tr><td>온라인</td><td>6,000</td><td>6,500</td><td>+500</td></tr></table><small>단위 만 원 · 두 채널 합산</small></div><label><input type="checkbox" data-ai="2">AI 데이터 분석 상담에 담기</label></div><div id="ais-3" class="ais-panel" hidden><div class="ais-q">해외 출장비는 언제까지 정산해야 해?</div><div class="ais-result"><b>사내 문서 검색(RAG) · 출장비 규정</b><p>귀국 후 7일 이내에 영수증과 정산서를 제출하세요.</p><details><summary>근거 보기 · 해외 출장 규정 제8조</summary><p>출장자는 귀국일로부터 7일 이내에 지출 영수증을 첨부한 출장비 정산서를 소속 부서에 제출한다.</p></details></div><label><input type="checkbox" data-ai="3">AI 문서 검색 상담에 담기</label></div></div></div></div></section>
+<section class="wa" id="ai">
+  <div class="wa-in">
+    <h2>
+      우리 회사 시스템에<br class="phone-break" />
+      AI를 더해 보세요.
+    </h2>
+    <p>새 시스템은 AI 기능까지 함께 설계하고, 기존 시스템은 연동 가능 여부를 먼저 확인합니다.</p>
+    <div class="ais-layout">
+      <div>
+        <div class="ais-menu" role="group" aria-label="AI 기능별 예시 선택">
+          <button type="button" aria-pressed="true" aria-controls="ais-0">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 4h18v13H11l-5 4v-4H3z M7 9h10 M7 13h6" /></svg
+            >AI 챗봇</button
+          ><button type="button" aria-pressed="false" aria-controls="ais-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 3H4v18h16v-8 M10 14l1-4 8-8 3 3-8 8z M8 17h8" /></svg
+            >AI 에이전트</button
+          ><button type="button" aria-pressed="false" aria-controls="ais-2">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 3v18h18 M8 17v-5 M13 17V6 M18 17V9" /></svg
+            >AI 데이터 분석</button
+          ><button type="button" aria-pressed="false" aria-controls="ais-3">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M14 20H4V3h12v6 M8 7h4 M8 11h2 M20 15a4 4 0 1 1-8 0a4 4 0 1 1 8 0 M19 18l3 3"
+              /></svg
+            >AI 문서 검색
+          </button>
+        </div>
+        <p class="ais-note">
+          기존 시스템은 API 제공 여부와 사용 기술, 데이터 접근 권한을 확인한 뒤
+          연동 범위를 정합니다.
+        </p>
+      </div>
+      <div class="ais-box">
+        <div class="erp-top">
+          <span class="erp-brand"><i aria-hidden="true"></i>웰던 ERP</span
+          ><span>업무 포털</span><small>예시 화면</small><b>김</b>
+        </div>
+        <div class="ais-panel" id="ais-0">
+          <div class="erp-body">
+            <div class="erp-crumb">홈　›　영업 관리　›　거래처별 매출</div>
+            <h3>거래처별 매출</h3>
+            <div class="erp-query">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 6 6" /></svg
+              >6월에 매출이 가장 큰 거래처는 어디야?
+            </div>
+            <p class="erp-answer">
+              <b>한빛유통</b>이 4,000만 원으로 전체 매출의 50%를 차지했습니다.
+            </p>
+
+            <div class="erp-line">
+              <b>6월 매출 전표</b><small>공급가액 기준 · 원</small>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>거래처</th>
+                  <th>전표 수</th>
+                  <th>매출액</th>
+                  <th>비중</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>한빛유통</td>
+                  <td>18건</td>
+                  <td>40,000,000</td>
+                  <td><i style="--share: 50%"></i>50%</td>
+                </tr>
+                <tr>
+                  <td>다원상사</td>
+                  <td>12건</td>
+                  <td>26,000,000</td>
+                  <td><i style="--share: 32.5%"></i>32.5%</td>
+                </tr>
+                <tr>
+                  <td>서진물산</td>
+                  <td>7건</td>
+                  <td>14,000,000</td>
+                  <td><i style="--share: 17.5%"></i>17.5%</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td>합계</td>
+                  <td>37건</td>
+                  <td>80,000,000</td>
+                  <td>100%</td>
+                </tr>
+              </tfoot>
+            </table>
+            <details>
+              <summary>한빛유통 전표 내역</summary>
+              <div class="erp-line">06.28　매출 0628-03 <b>3,200,000원</b></div>
+              <div class="erp-line">06.22　매출 0622-01 <b>1,800,000원</b></div>
+              <div class="erp-line">외 16건 <b>35,000,000원</b></div>
+            </details>
+          </div>
+          <label
+            ><input type="checkbox" data-ai="0" />AI 챗봇 상담에 담기</label
+          >
+        </div>
+        <div class="ais-panel" id="ais-1" hidden>
+          <div class="erp-body">
+            <div class="erp-crumb">홈　›　구매 관리　›　발주서 작성</div>
+            <h3>발주서 작성</h3>
+            <div class="erp-query">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 6 6" /></svg
+              >지난달과 같은 조건으로 포장 상자 발주서 만들어 줘.
+            </div>
+            <p class="erp-answer">
+              최근 발주서 <b>PO-0624-018</b>을 기준으로 초안을 작성했습니다.
+            </p>
+
+            <div class="erp-line">
+              <b>신규 발주서</b><small>임시 저장 · 발주 전</small>
+            </div>
+            <dl>
+              <dt>공급처</dt>
+              <dd>대진포장</dd>
+              <dt>품목</dt>
+              <dd>포장 상자 중형 · BX-02</dd>
+              <dt>단가</dt>
+              <dd>2,000원</dd>
+              <dt>발주 수량</dt>
+              <dd>
+                <button
+                  type="button"
+                  aria-label="수량 10개 줄이기"
+                  data-delta="-10"
+                >
+                  −</button
+                ><output id="ais-qty">100개</output
+                ><button
+                  type="button"
+                  aria-label="수량 10개 늘리기"
+                  data-delta="10"
+                >
+                  +
+                </button>
+              </dd>
+            </dl>
+            <div class="erp-line erp-sum">
+              공급가액
+              <strong id="ais-total" aria-live="polite">200,000원</strong>
+            </div>
+          </div>
+          <label
+            ><input type="checkbox" data-ai="1" />AI 에이전트 상담에 담기</label
+          >
+        </div>
+        <div class="ais-panel" id="ais-2" hidden>
+          <div class="erp-body">
+            <div class="erp-crumb">홈　›　영업 관리　›　채널별 매출 분석</div>
+            <h3>채널별 매출 분석</h3>
+            <div class="erp-query">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 6 6" /></svg
+              >2분기 매출이 줄어든 이유가 뭐야?
+            </div>
+            <p class="erp-answer">
+              온라인 매출은 500만 원 늘었지만
+              <b>대리점 매출이 2,000만 원 감소</b>해 전체 매출이 1,500만 원
+              줄었습니다.
+            </p>
+
+            <div class="erp-line">
+              <b>분기별 판매 실적</b><small>단위 만 원</small>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>판매 채널</th>
+                  <th>1분기</th>
+                  <th>2분기</th>
+                  <th>증감</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>대리점</td>
+                  <td>9,000</td>
+                  <td>7,000</td>
+                  <td class="loss">−2,000</td>
+                </tr>
+                <tr>
+                  <td>온라인</td>
+                  <td>6,000</td>
+                  <td>6,500</td>
+                  <td class="gain">+500</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td>합계</td>
+                  <td>15,000</td>
+                  <td>13,500</td>
+                  <td>−1,500</td>
+                </tr>
+              </tfoot>
+            </table>
+            <details>
+              <summary>대리점 매출 변동 보기</summary>
+              <div class="erp-line">수도권 <b>−1,200만 원</b></div>
+              <div class="erp-line">비수도권 <b>−800만 원</b></div>
+            </details>
+          </div>
+          <label
+            ><input type="checkbox" data-ai="2" />AI 데이터 분석 상담에
+            담기</label
+          >
+        </div>
+        <div class="ais-panel" id="ais-3" hidden>
+          <div class="erp-body">
+            <div class="erp-crumb">홈　›　전자 문서　›　사내 규정 검색</div>
+            <h3>사내 규정 검색</h3>
+            <div class="erp-query">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 6 6" /></svg
+              >해외 출장비는 언제까지 정산해야 해?
+            </div>
+            <p class="erp-answer">
+              귀국 후 <b>7일 이내</b>에 영수증과 정산서를 소속 부서에
+              제출하세요.
+            </p>
+
+            <div class="erp-line">
+              <b>참고 문서</b><small>경영지원팀 · 여비 규정</small>
+            </div>
+            <div class="erp-doc">
+              <b>해외 출장 규정.pdf</b
+              ><small>제8조　출장비 정산　 ·　4 / 12쪽</small>
+              <p>
+                출장자는 <mark>귀국일로부터 7일 이내</mark>에 지출 영수증을
+                첨부한 출장비 정산서를 소속 부서에 제출한다.
+              </p>
+            </div>
+            <details>
+              <summary>관련 조항 보기</summary>
+              <p>
+                제9조　외화로 지출한 경우 결제 금액을 확인할 수 있는 카드 이용
+                내역을 함께 제출한다.
+              </p>
+            </details>
+          </div>
+          <label
+            ><input type="checkbox" data-ai="3" />AI 문서 검색 상담에
+            담기</label
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
