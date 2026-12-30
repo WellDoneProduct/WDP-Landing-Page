@@ -29,7 +29,7 @@ const hero = String.raw`<section class="hero" id="hero">
           <div class="hero-h1-group">
             <p class="webLabel">기업 시스템 개발</p>
 <h1 class="display-sm hero-h1"><span class="hero-h1-brand">우리 회사 업무에 딱 맞는</span> <br><span class="hero-h1-cat">시스템을 개발합니다.</span></h1>
-<p class="hero-tagline">전문가가 부서별 업무 흐름에 맞춰 설계하고<br> AI로 반복 작업을 줄여 개발 속도를 높입니다.</p></div>
+<p class="hero-tagline">전문가가 부서별 업무 흐름에 맞춰 설계하고<br> AI로 개발 기간과 비용을 줄입니다.</p></div>
           <div class="hero-ctas">
             <span class="planet-light" aria-hidden="true"></span>
             <a href="#cta" class="btn-hero btn-hero-primary">개발 범위·비용 상담받기</a><a href="#cases" class="btn-hero btn-hero-outline">개발 사례 보기　↓</a><span class="no-plan">기획서 없이도 무료로 상담받으실 수 있습니다.</span>
@@ -60,12 +60,12 @@ export const GET = async () => {
         shared("partners") +
         "</div>" +
         read("enterprise-problems.html") +
-        cases +
         read("enterprise-band.html") +
         '<div class="native-content">' +
         shared("process") +
         "</div>" +
         read("webapp-layers.html") +
+        cases +
         read("enterprise-features.html") +
         read("enterprise-faq.html") +
         source.slice(
@@ -134,7 +134,7 @@ export const GET = async () => {
     .replace("<!-- HOME_NEWSLETTER -->", homeNewsletter)
     .replace(
       "</head>",
-      `<link rel="stylesheet" href="/home-newsletter.css" /><link rel="stylesheet" href="/webapp.css" /><link rel="stylesheet" href="/project-team.css" /><link rel="stylesheet" href="/enterprise.css" /><link rel="stylesheet" href="/portfolio-meta.css" /><link rel="canonical" href="${SITE_URL}/services/enterprise-system" /><meta name="robots" content="${isIndexable ? "index,follow" : "noindex,nofollow"}" /></head>`,
+      `<link rel="stylesheet" href="/home-newsletter.css" /><link rel="stylesheet" href="/webapp.css" /><link rel="stylesheet" href="/project-team.css" /><link rel="stylesheet" href="/enterprise.css?v=type11" /><link rel="stylesheet" href="/portfolio-meta.css" /><link rel="canonical" href="${SITE_URL}/services/enterprise-system" /><meta name="robots" content="${isIndexable ? "index,follow" : "noindex,nofollow"}" /></head>`,
     );
 
   const allProjects = await getProjects();
